@@ -1,0 +1,70 @@
+{
+  "id": "19609d0caf974b168826940822746a57",
+  "owner": "rac377_rutgersadmin",
+  "ownerId": "54f77add8a5d4ba69d47fc0515f67670",
+  "created": 1738339399000,
+  "modified": 1738641979000,
+  "guid": null,
+  "name": "Rutgers_University_Buildings",
+  "title": "RU_Buildings_NJDEP",
+  "type": "Feature Service",
+  "typeKeywords": [
+    "ArcGIS Server",
+    "Data",
+    "Feature Access",
+    "Feature Service",
+    "Metadata",
+    "Service",
+    "Singlelayer",
+    "Hosted Service"
+  ],
+  "description": "<div style='text-align:Left;'><div><div><ul><li><p><span>This feature class comprises of active Rutgers University buildings and structures across the state of New Jersey. The features are have either owned, leased, affiliate or condemned status. The feature class contains geometry from a combination of sources, including: existing building footprint data, LiDAR derived flyover data, and NJDEP Impervious Surface (2015) of New Jersey datasets for various NJ counties.<\/span><\/p><\/li><li><p><span /><span>Key Field Descriptions<\/span><\/p><ul><li><p><span>BldgNum: This field contains the primary key and identification number for each structure.<\/span><\/p><\/li><li><p><span>BldgName: This field contains the official name for each record.<\/span><\/p><\/li><li><p><span>BldgAddr: This field contains the official address for each record.<\/span><\/p><\/li><li><p><span>City: This field contains the city for each record.<\/span><\/p><\/li><li><p><span>Category: This field contains a descriptor word for the structure's primary usage.<\/span><\/p><\/li><li><p><span>Category_2: This field contains a descriptor word for the structure's secondary usage.<\/span><\/p><\/li><li><p><span>Category_3: This field contains a descriptor word for the structure's tertiary usage.<\/span><\/p><\/li><li><p><span>Site_ID: This field contains a 2-letter or 3-letter acronym for values found in the 'Campus' field.<\/span><\/p><\/li><li><p><span>Campus: This field contains the name of the Rutgers University campus or area that the structure resides in.<\/span><\/p><\/li><li><p><span>District: This field contains a 2-letter, 3-letter, or 4-letter descriptor for the subarea of the University that the structure resides in.<\/span><\/p><\/li><\/ul><\/li><\/ul><\/div><\/div><\/div>",
+  "tags": [
+    "footprints",
+    "structures",
+    "utilities"
+  ],
+  "snippet": "This feature class is the authoritative GIS vector data source for Rutgers University buildings and structures across the state of New Jersey.",
+  "thumbnail": "thumbnail/thumbnail.png",
+  "documentation": null,
+  "extent": [
+    [
+      -75.53943995735932,
+      38.94155116444171
+    ],
+    [
+      -74.04032386200302,
+      41.17261244964637
+    ]
+  ],
+  "categories": [],
+  "spatialReference": "102711",
+  "accessInformation": "GIS Services, Planning Development & Design, Institutional Planning & Operations, Rutgers University",
+  "classification": null,
+  "licenseInfo": "<div style='text-align:Left;'><div><div><p><span style='font-size:16pt'>Rutgers University has the right to share and may make available some of its own data; other information is made available for public service or internal institutional services. Maps and data are to be used for reference purposes only, and Rutgers University is not responsible for any inaccuracies herein contained. GIS information is shared in the publically domain and may be copied without permission; citation of the source is appreciated. The information contained on the buildings layer is used to locate, identify, and inventory building footprints of Rutgers University for reference purposes only and is not to be construed or used as a \"legal description.\" The data information is believed to be accurate, but accuracy is not guaranteed. This data is not to be used in regards to historical data involving the distinction between Board of Trustees and Board of Governors land ownership within Rutgers, The State University.<\/span><\/p><p><span /><\/p><\/div><\/div><\/div>",
+  "culture": "en-us",
+  "properties": null,
+  "advancedSettings": null,
+  "url": "https://services7.arcgis.com/tw1Lbqbml2quI9YZ/arcgis/rest/services/Rutgers_University_Buildings/FeatureServer",
+  "proxyFilter": null,
+  "access": "public",
+  "size": 1343488,
+  "subInfo": 0,
+  "appCategories": [],
+  "industries": [],
+  "languages": [],
+  "largeThumbnail": null,
+  "banner": null,
+  "screenshots": [],
+  "listed": false,
+  "commentsEnabled": true,
+  "numComments": 0,
+  "numRatings": 0,
+  "avgRating": 0,
+  "numViews": 641,
+  "scoreCompleteness": 100,
+  "groupDesignations": null,
+  "apiToken1ExpirationDate": -1,
+  "apiToken2ExpirationDate": -1,
+  "lastViewed": 1796061600000
+}

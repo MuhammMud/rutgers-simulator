@@ -1,0 +1,459 @@
+{
+  "version": 1,
+  "generatedBy": "scripts/prepare-scott-survey.py",
+  "surveyYear": 2014,
+  "representsCurrentConditions": false,
+  "sources": {
+    "lidar": {
+      "provider": "USGS CMGP, distributed by NOAA Office for Coastal Management",
+      "url": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/4921/20140322_usgsnj_18twk460820.copc.laz",
+      "metadataUrl": "https://www.fisheries.noaa.gov/inport/item/49867",
+      "acquisitionYear": 2014,
+      "filenameDate": "2014-03-22",
+      "license": "Public domain USGS data; NOAA metadata lists no use/access restrictions. Temporal-change limitations apply.",
+      "cropPointCount": 30097,
+      "cropSha256": "1db4b6bb57f9ca62b815dfd8bbcdb16b6d9fdc20d69e5cc008a400bb5b6af6e2"
+    },
+    "osm": {
+      "wayId": 251382286,
+      "license": "ODbL 1.0",
+      "role": "Surrounding map, preserved historical analysis frame; original data unchanged"
+    },
+    "rutgers": {
+      "objectId": 203,
+      "buildingNumber": 3038,
+      "layer": 61,
+      "role": "Selected Scott runtime footprint",
+      "reuse": "Archived ArcGIS metadata permits copying with attribution appreciated."
+    }
+  },
+  "coordinateSystem": {
+    "runtime": "Local equirectangular x=east,z=south, metres",
+    "origin": {
+      "lat": 40.4997,
+      "lon": -74.4477
+    },
+    "inputHorizontalEPSG": 6347,
+    "inputVerticalEPSG": 5703,
+    "inputUnits": "metre",
+    "verticalDatum": "NAVD88",
+    "runtimeTerrain": "Flat; heights anchored to sampled entrance ground, not a terrain reconstruction."
+  },
+  "frame": {
+    "origin": [
+      -6.805761,
+      22.330792
+    ],
+    "tangent": [
+      -0.606554,
+      -0.795043
+    ],
+    "outward": [
+      -0.795043,
+      0.606554
+    ],
+    "length": 46.653885,
+    "frontEdgeIndex": 26,
+    "source": "OSM",
+    "osmEdgeIndex": 26
+  },
+  "runtimeFrame": {
+    "origin": [
+      -7.736099,
+      23.996691
+    ],
+    "tangent": [
+      -0.606574,
+      -0.795027
+    ],
+    "outward": [
+      -0.795027,
+      0.606574
+    ],
+    "length": 46.650492,
+    "frontEdgeIndex": 25,
+    "source": "Rutgers GIS"
+  },
+  "selectedRuntimeFootprint": {
+    "source": "Rutgers GIS",
+    "points": [
+      [
+        6.805189,
+        -34.572008
+      ],
+      [
+        4.600913,
+        -39.042538
+      ],
+      [
+        3.033234,
+        -42.214042
+      ],
+      [
+        5.050761,
+        -43.664281
+      ],
+      [
+        3.568163,
+        -45.976219
+      ],
+      [
+        10.867694,
+        -51.625236
+      ],
+      [
+        12.807043,
+        -49.561364
+      ],
+      [
+        14.558233,
+        -51.031008
+      ],
+      [
+        30.197568,
+        -36.105116
+      ],
+      [
+        31.872737,
+        -37.708446
+      ],
+      [
+        39.277455,
+        -28.28804
+      ],
+      [
+        37.241269,
+        -27.3725
+      ],
+      [
+        46.970481,
+        -7.828105
+      ],
+      [
+        45.200562,
+        -6.931556
+      ],
+      [
+        46.454725,
+        -4.428754
+      ],
+      [
+        39.678735,
+        0.704813
+      ],
+      [
+        37.54911,
+        -1.282784
+      ],
+      [
+        35.664461,
+        0.759752
+      ],
+      [
+        19.749252,
+        -14.128119
+      ],
+      [
+        0.905733,
+        0.356997
+      ],
+      [
+        9.108714,
+        11.114795
+      ],
+      [
+        -2.597058,
+        20.122655
+      ],
+      [
+        -0.524893,
+        22.855025
+      ],
+      [
+        -4.997849,
+        26.290225
+      ],
+      [
+        -7.107942,
+        23.519634
+      ],
+      [
+        -7.736099,
+        23.996691
+      ],
+      [
+        -36.033091,
+        -13.091698
+      ],
+      [
+        -19.921078,
+        -25.477613
+      ],
+      [
+        -6.04345,
+        -7.286823
+      ],
+      [
+        12.105365,
+        -21.237593
+      ],
+      [
+        6.805189,
+        -34.572008
+      ]
+    ],
+    "frontEdgeIndex": 25
+  },
+  "footprintComparison": {
+    "osmAreaM2": 2336.058,
+    "rutgersAreaM2": 2336.024,
+    "intersectionOverUnion": 0.835587,
+    "hausdorffDistanceM": 1.917,
+    "frontOriginShiftMetres": [
+      -0.930338,
+      1.665899
+    ],
+    "rutgersWallOutwardFromOSMM": 1.75,
+    "frontageBands": [
+      {
+        "uRange": [
+          2,
+          8
+        ],
+        "sampleCount": 45,
+        "roofOuterEdgeP95RelativeToOSMM": 1.394
+      },
+      {
+        "uRange": [
+          8,
+          14
+        ],
+        "sampleCount": 44,
+        "roofOuterEdgeP95RelativeToOSMM": 1.327
+      },
+      {
+        "uRange": [
+          14,
+          20
+        ],
+        "sampleCount": 41,
+        "roofOuterEdgeP95RelativeToOSMM": 1.303
+      },
+      {
+        "uRange": [
+          20,
+          26
+        ],
+        "sampleCount": 54,
+        "roofOuterEdgeP95RelativeToOSMM": 1.204
+      },
+      {
+        "uRange": [
+          26,
+          32
+        ],
+        "sampleCount": 55,
+        "roofOuterEdgeP95RelativeToOSMM": 1.22
+      },
+      {
+        "uRange": [
+          32,
+          38
+        ],
+        "sampleCount": 35,
+        "roofOuterEdgeP95RelativeToOSMM": 1.49
+      },
+      {
+        "uRange": [
+          38,
+          44
+        ],
+        "sampleCount": 48,
+        "roofOuterEdgeP95RelativeToOSMM": 1.542
+      }
+    ],
+    "decision": "Use Rutgers footprint for Scott: its frontage is consistently closer to the outer roof returns in seven bands. Roof edges do not measure facade walls directly; datum/registration, return spacing and roof inset remain uncertain."
+  },
+  "entranceDatum": {
+    "sampleCount": 42,
+    "elevationM": 19.091,
+    "p10M": 18.956,
+    "p90M": 19.135,
+    "samplingWindowOSM": {
+      "u": [
+        5.3,
+        13.3
+      ],
+      "d": [
+        2,
+        7
+      ]
+    }
+  },
+  "roofs": {
+    "front": {
+      "sampleCount": 155,
+      "elevationM": 26.226,
+      "p10M": 26.036,
+      "p90M": 26.352,
+      "heightAboveEntranceM": 7.135,
+      "samplingWindowOSM": {
+        "u": [
+          1,
+          44
+        ],
+        "d": [
+          -5,
+          -2
+        ],
+        "elevation": [
+          25.8,
+          26.6
+        ]
+      }
+    },
+    "upper": {
+      "sampleCount": 371,
+      "elevationM": 30.366,
+      "p10M": 30.236,
+      "p90M": 30.516,
+      "heightAboveEntranceM": 11.275,
+      "samplingWindowOSM": {
+        "u": [
+          5,
+          40
+        ],
+        "d": [
+          -19,
+          -5
+        ],
+        "elevation": [
+          30.15,
+          30.65
+        ]
+      }
+    },
+    "connector": {
+      "sampleCount": 146,
+      "elevationM": 29.566,
+      "p10M": 29.416,
+      "p90M": 29.751,
+      "heightAboveEntranceM": 10.475,
+      "samplingWindowOSM": {
+        "u": [
+          15,
+          22
+        ],
+        "d": [
+          -42,
+          -22
+        ],
+        "elevation": [
+          29.2,
+          30.2
+        ]
+      }
+    },
+    "rear": {
+      "sampleCount": 353,
+      "elevationM": 22.876,
+      "p10M": 22.726,
+      "p90M": 23.056,
+      "heightAboveEntranceM": 3.785,
+      "samplingWindowOSM": {
+        "u": [
+          0,
+          40
+        ],
+        "d": [
+          -60,
+          -54
+        ],
+        "elevation": [
+          22,
+          24
+        ]
+      }
+    }
+  },
+  "upperVolume": {
+    "frame": "OSM edge 26",
+    "uMin": 9.5,
+    "uMax": 33.0,
+    "dMin": -18.0,
+    "dMax": -6.5,
+    "interpretation": "Rectangle fitted to 2nd\u201398th percentile roof-return extents, rounded outward to 0.5 m. Not surveyed wall corners."
+  },
+  "runtimeUpperVolume": {
+    "frame": "Rutgers GIS edge 25",
+    "uMin": 10.26,
+    "uMax": 33.76,
+    "dMin": -19.751,
+    "dMax": -8.25,
+    "interpretation": "Rectangle fitted to 2nd\u201398th percentile roof-return extents, rounded outward to 0.5 m. Not surveyed wall corners.",
+    "points": [
+      [
+        1.742745,
+        3.859922
+      ],
+      [
+        -12.511265,
+        -14.823578
+      ],
+      [
+        -21.654255,
+        -7.848211
+      ],
+      [
+        -7.400244,
+        10.835289
+      ]
+    ]
+  },
+  "runtimePartitions": {
+    "frontRearD": -22.95,
+    "connectorRearD": -45.75,
+    "interpretation": "Artist-selected cross-sections through the source footprint, guided by the measured roof groups. Not surveyed internal wall lines."
+  },
+  "canopyCandidates": [
+    {
+      "u": -3.69,
+      "d": 11.793,
+      "x": -14.874,
+      "z": 34.083,
+      "heightM": 9.38,
+      "radiusM": 3.49,
+      "sampleCount": 21,
+      "confidence": "Low: 2014 leaf-off elevated-return cluster; centroid is not a surveyed trunk. Species unknown."
+    },
+    {
+      "u": 24.756,
+      "d": 13.485,
+      "x": -33.474,
+      "z": 12.495,
+      "heightM": 8.6,
+      "radiusM": 4.251,
+      "sampleCount": 45,
+      "confidence": "Low: 2014 leaf-off elevated-return cluster; centroid is not a surveyed trunk. Species unknown."
+    },
+    {
+      "u": 47.036,
+      "d": 13.666,
+      "x": -47.131,
+      "z": -5.109,
+      "heightM": 9.681,
+      "radiusM": 3.138,
+      "sampleCount": 72,
+      "confidence": "Low: 2014 leaf-off elevated-return cluster; centroid is not a surveyed trunk. Species unknown."
+    }
+  ],
+  "limitations": [
+    "Survey is historical (2014), not verified present-day conditions.",
+    "Roof sample windows and fitted volumes are analyst interpretations of unclassified returns, not automatic semantic labels.",
+    "Point elevations measure the sampled surfaces; p10/p90 describe spread, not formal accuracy bounds.",
+    "Footprint choice is supported by relative roof alignment, not proof of cadastral or construction accuracy.",
+    "Terrain remains flat: lower rear ground is not reproduced, so side/rear contact is approximate.",
+    "Canopy candidates may contain branches or wires; positions are cluster centers, not trunks, and species are unknown.",
+    "Facade openings, materials, parapets, planting beds and small landscape details remain authored estimates."
+  ]
+}

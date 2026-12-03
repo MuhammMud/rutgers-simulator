@@ -1,0 +1,94 @@
+{
+  "retrieved": "2026-12-01",
+  "sourceTitle": "USGS 1 Meter 18 x54y449 NJ_NE6County_B23",
+  "sourceURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NE6County_B23/TIFF/USGS_1M_18_x54y449_NJ_NE6County_B23.tif",
+  "metadataURL": "https://thor-f5.er.usgs.gov/ngtoc/metadata/waf/elevation/1_meter/geotiff/NJ_NE6County_B23/USGS_1M_18_x54y449_NJ_NE6County_B23.xml",
+  "publicationDate": "2026-09-17",
+  "projectAcquisitionWindow": [
+    "2023-04-13",
+    "2025-04-09"
+  ],
+  "campusSpecificFlightDateVerified": false,
+  "license": "Public domain USGS 3DEP data; acknowledge source and document modifications; no endorsement. Source temporal-change and accuracy limitations apply.",
+  "sourceSizeBytes": 406403877,
+  "sourceCRS": "EPSG:26918",
+  "sourceCRSWKT": "PROJCS[\"NAD83 / UTM zone 18N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-75],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26918\"]]",
+  "sourceResolution": [
+    1.0,
+    1.0
+  ],
+  "sourceNoData": -999999.0,
+  "sourceDtype": "float32",
+  "verticalDatum": "NAVD88",
+  "elevationUnits": "metre",
+  "runtimeOrigin": {
+    "lat": 40.4997,
+    "lon": -74.4477
+  },
+  "runtimeBounds": {
+    "minX": -650,
+    "maxX": 245,
+    "minZ": -720,
+    "maxZ": 255
+  },
+  "horizontalConversion": "Current simulator local equirectangular XY -> WGS84 lon/lat -> source CRS; x east, z south. No runtime coordinates changed.",
+  "runtimeBoundsWGS84Corners": [
+    [
+      -74.45537878842346,
+      40.50616784045993
+    ],
+    [
+      -74.45537878842346,
+      40.49740930650377
+    ],
+    [
+      -74.44480568744038,
+      40.50616784045993
+    ],
+    [
+      -74.44480568744038,
+      40.49740930650377
+    ]
+  ],
+  "sourcePixelWindow": {
+    "colOffset": 6149,
+    "rowOffset": 5918,
+    "width": 903,
+    "height": 979
+  },
+  "cropTransform": [
+    1.0,
+    0.0,
+    546142.9999853717,
+    0.0,
+    -1.0,
+    4484088.0000545895,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "cropShape": [
+    979,
+    903
+  ],
+  "validPixels": 884037,
+  "totalPixels": 884037,
+  "minimumMetres": -0.42927470803260803,
+  "maximumMetres": 27.830427169799805,
+  "operation": "Source pixel-aligned rectangular envelope crop covering runtime BOUNDS. No resampling, interpolation, filtering, datum shift or elevation modification. Original-resolution source values retained.",
+  "cropFile": "college-avenue-usgs-1m-2023-2025.tif",
+  "cropSizeBytes": 1995016,
+  "cropSha256": "305812efb1c1af3bd9dbda9fa812e9c8d06d74156b3d3efd94292573a8ab2ae8",
+  "rangeTransfer": {
+    "requests": 4,
+    "bytes": 4687140,
+    "fullStreamRejected": false
+  },
+  "limitations": [
+    "Catalogued project acquisition window is not a verified campus flight date.",
+    "Bare-earth DEM does not reliably resolve individual stair treads, covered ground or all retaining edges.",
+    "Broad crop height extrema include river-edge/topographic contexts and are not the rise of any entrance.",
+    "Runtime remains flat. This crop is study/source data, not integrated terrain."
+  ],
+  "metadataSha256": "97edebe9efb8f719981a8a67a96f9fa13ab6a4177bc8cf1bb55c850427134c2e"
+}

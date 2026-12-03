@@ -1,0 +1,14 @@
+{
+  "source": "OpenStreetMap API 0.6 map",
+  "url": "https://api.openstreetmap.org/api/0.6/map?bbox=-74.4565,40.4945,-74.4428,40.5073",
+  "bounds": [
+    -74.4565,
+    40.4945,
+    -74.4428,
+    40.5073
+  ],
+  "downloaded": "2026-12-01",
+  "bytes": 12201271,
+  "sha256": "dd865db430b4e56b450aa11797b045a2d71eb3a67a60caa96bc3d7fcac5faa01",
+  "license": "ODbL 1.0"
+}

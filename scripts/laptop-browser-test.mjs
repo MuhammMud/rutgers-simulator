@@ -1,0 +1,38 @@
+import {chromium} from '@playwright/test';
+import fs from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({headless:process.env.HEADLESS==='1'}),errors=[],checks=[];
+const page=await browser.newPage({viewport:{width:1366,height:768},deviceScaleFactor:1});
+page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+const state=()=>page.evaluate(()=>window.__sim.state());
+const held=async(codes,ms)=>{for(const key of codes)await page.keyboard.down(key);await page.waitForTimeout(ms);for(const key of codes)await page.keyboard.up(key);await page.waitForTimeout(200);};
+try{
+ await fs.mkdir('evidence',{recursive:true});await page.goto('http://127.0.0.1:5173/?place=queens');
+ await page.waitForFunction(()=>window.__sim?.state().ready,null,{timeout:40000});
+ assert.equal((await state()).controlMode,'keyboard');assert.equal(await page.locator('#destination').inputValue(),'queens');
+ await page.screenshot({path:'evidence/laptop-arrival.png'});
+ const bounds=await page.locator('#welcome').boundingBox();assert.ok(bounds.y>=0&&bounds.y+bounds.height<=768-90,'pause panel stays above laptop footer');
+ await page.locator('#play').click();assert.equal(await page.evaluate(()=>!!document.pointerLockElement),false,'laptop starts without capturing mouse');
+ const before=await state();await held(['ArrowUp','ArrowRight'],900);const turned=await state();
+ assert.ok(Math.abs(turned.yaw-before.yaw)>.8,'right arrow turns');assert.ok(Math.hypot(turned.position.x-before.position.x,turned.position.z-before.position.z)>1,'walking and turning together moves');
+ assert.equal(await page.evaluate(p=>window.__sim.blocked(p.x,p.z),turned.position),false);checks.push('default keyboard-only simultaneous walking and turning without mouse capture');
+ await held(['KeyR'],500);assert.ok((await state()).pitch>turned.pitch+.25);await page.keyboard.press('Digit0');await page.waitForTimeout(50);assert.equal((await state()).pitch,0);checks.push('look up and level view from laptop keys');
+ await page.keyboard.down('ArrowUp');await page.waitForTimeout(150);await page.keyboard.press('Escape');await page.keyboard.up('ArrowUp');const paused=await state();
+ assert.equal(paused.active,false);assert.deepEqual(paused.keys,[]);assert.equal(Math.hypot(paused.velocity.x,paused.velocity.z),0);
+ await held(['ArrowUp','ArrowRight'],450);assert.deepEqual((await state()).position,paused.position);assert.equal((await state()).yaw,paused.yaw);checks.push('pause clears input and velocity; paused arrows do nothing');
+ await page.locator('#lookmode').click();assert.equal((await state()).controlMode,'drag');await page.locator('#play').click();
+ const dragBefore=await state();await page.mouse.move(700,350);await page.mouse.down();await page.mouse.move(860,370,{steps:7});await page.mouse.up();const dragAfter=await state();assert.ok(Math.abs(dragAfter.yaw-dragBefore.yaw)>.2);checks.push('explicit drag mode still looks with trackpad-style input');
+ await page.keyboard.down('KeyW');await page.waitForTimeout(100);await page.locator('#lookmode').click();await page.keyboard.up('KeyW');const changed=await state();assert.equal(changed.controlMode,'mouse');assert.equal(changed.active,false);assert.deepEqual(changed.keys,[]);checks.push('switching modes pauses and clears held input');
+ await page.locator('#play').click();await page.waitForFunction(()=>window.__sim.state().active);const capture=await page.evaluate(()=>({mode:window.__sim.state().controlMode,captured:!!document.pointerLockElement}));assert.ok(capture.captured||capture.mode==='drag','mouse mode captures or uses declared fallback');await page.keyboard.press('Escape');checks.push(capture.captured?'mouse capture works and Escape releases it':'mouse capture fallback explicitly activates drag');
+ await page.locator('#navigation-mode').selectOption('keyboard');await page.locator('#destination').selectOption('honors');await page.locator('#visit').click();assert.equal(new URL(page.url()).searchParams.get('place'),'honors');assert.equal((await state()).active,true);checks.push('destination menu starts a walk and updates shareable location URL');
+ const settled=await state();await page.waitForTimeout(200);assert.deepEqual((await state()).position,settled.position,'mode switch did not leave movement stuck');
+ await page.keyboard.down('ArrowUp');await page.evaluate(()=>window.dispatchEvent(new Event('blur')));await page.keyboard.up('ArrowUp');assert.equal((await state()).active,false);assert.deepEqual((await state()).keys,[]);checks.push('focus loss pauses and clears input');
+ await page.screenshot({path:'evidence/laptop-paused.png'});
+ const phone=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const phonePage=await phone.newPage();await phonePage.goto('http://127.0.0.1:5173');await phonePage.locator('#phone-notice').waitFor({state:'visible'});assert.equal(await phonePage.evaluate(()=>window.__sim===undefined),true,'phone does not prepare unsupported playable scene');assert.equal(await phonePage.locator('#toast').isVisible(),false,'empty toast is hidden');await phonePage.screenshot({path:'evidence/phone-desktop-notice.png'});await phone.close();checks.push('phone displays honest desktop/laptop notice instead of unsupported controls');
+ const failedContext=await browser.newContext({viewport:{width:1366,height:768},deviceScaleFactor:1}),failedPage=await failedContext.newPage(),expectedFailureErrors=[];
+ failedPage.on('pageerror',e=>expectedFailureErrors.push(e.message));failedPage.on('console',m=>{if(m.type()==='error')expectedFailureErrors.push(m.text());});
+ await failedPage.route('**/data/osm.json',route=>route.fulfill({status:503,contentType:'application/json',body:'{"error":"simulated map unavailable"}'}));
+ await failedPage.goto('http://127.0.0.1:5173');await failedPage.locator('#error').waitFor({state:'visible'});assert.match(await failedPage.locator('#error').textContent(),/Campus map could not be loaded/);assert.equal(await failedPage.locator('#play').isEnabled(),false);assert.equal(await failedPage.locator('#retry').isVisible(),true);const failurePanel=await failedPage.locator('#welcome').boundingBox();for(const id of ['error','retry']){const box=await failedPage.locator('#'+id).boundingBox();assert.ok(box.y>=failurePanel.y&&box.y+box.height<=failurePanel.y+failurePanel.height,id+' is visible without scrolling');}await failedPage.screenshot({path:'evidence/laptop-loading-error.png'});
+ const failureErrorCount=expectedFailureErrors.length;await failedPage.unroute('**/data/osm.json');await failedPage.locator('#retry').click();await failedPage.waitForFunction(()=>window.__sim?.state().ready,null,{timeout:40000});assert.equal(await failedPage.locator('#play').isEnabled(),true);assert.equal(await failedPage.locator('#retry').isVisible(),false);assert.equal(expectedFailureErrors.length,failureErrorCount,'recovered load has no new errors');await failedContext.close();checks.push('simulated map HTTP503 displays error and disabled start; Retry reloads successfully');
+ assert.deepEqual(errors,[]);await fs.writeFile('evidence/laptop-browser-report.json',JSON.stringify({passed:true,viewport:{width:1366,height:768,dpr:1},checks,capture,expectedFailureErrors,errors},null,2)+'\n');console.log(JSON.stringify({passed:true,checks,capture,expectedFailureErrors,errors},null,2));
+}catch(error){await fs.writeFile('evidence/laptop-browser-report.json',JSON.stringify({passed:false,error:error.message,checks,errors},null,2)+'\n');await page.screenshot({path:'evidence/laptop-failure.png'}).catch(()=>{});throw error;}finally{await browser.close();}

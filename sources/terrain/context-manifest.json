@@ -1,0 +1,74 @@
+{
+  "sourceTitle": "USGS 1 Meter 18 x54y449 NJ_NE6County_B23",
+  "sourceURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NE6County_B23/TIFF/USGS_1M_18_x54y449_NJ_NE6County_B23.tif",
+  "metadataURL": "https://thor-f5.er.usgs.gov/ngtoc/metadata/waf/elevation/1_meter/geotiff/NJ_NE6County_B23/USGS_1M_18_x54y449_NJ_NE6County_B23.xml",
+  "publicationDate": "2026-09-17",
+  "projectAcquisitionWindow": [
+    "2023-04-13",
+    "2025-04-09"
+  ],
+  "campusSpecificFlightDateVerified": false,
+  "license": "Public domain USGS 3DEP data; acknowledge source and document modifications; no endorsement. Source temporal-change and accuracy limitations apply.",
+  "sourceSizeBytes": 406403877,
+  "sourceCRS": "EPSG:26918",
+  "sourceCRSWKT": "PROJCS[\"NAD83 / UTM zone 18N\",GEOGCS[\"NAD83\",DATUM[\"North_American_Datum_1983\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"6269\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4269\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-75],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"26918\"]]",
+  "sourceNoData": -999999.0,
+  "sourceDtype": "float32",
+  "verticalDatum": "NAVD88",
+  "elevationUnits": "metre",
+  "runtimeOrigin": {
+    "lat": 40.4997,
+    "lon": -74.4477
+  },
+  "retrieved": "2026-12-01",
+  "sourceResolution": [
+    4,
+    4
+  ],
+  "nativeOverviewFactor": 4,
+  "baseProductResolutionM": 1,
+  "runtimeBounds": {
+    "minX": -1464.4237319569497,
+    "maxX": 1159.6881576765015,
+    "minZ": -1591.8760000006405,
+    "maxZ": 1413.7639999994735
+  },
+  "wgs84Bounds": [
+    -74.465,
+    40.487,
+    -74.434,
+    40.514
+  ],
+  "sourcePixelWindow": {
+    "colOffset": 1332,
+    "rowOffset": 1260,
+    "width": 662,
+    "height": 755
+  },
+  "cropTransform": [
+    4.0,
+    0.0,
+    545321.9999853717,
+    0.0,
+    -4.0,
+    4484966.0000545895,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "cropShape": [
+    755,
+    662
+  ],
+  "validPixels": 499810,
+  "totalPixels": 499810,
+  "cropFile": "college-avenue-context-usgs-overview4m.tif",
+  "cropSizeBytes": 1314730,
+  "cropSha256": "d2717c2745bfb66ff7de66a1365db4ba1d7ea027a8d904f52da93835768c715c",
+  "operation": "Pixel-aligned crop from source TIFF native4xoverview. NOT original1m pixels; USGSoverview resampling inherited. No further crop resampling or elevation changes.",
+  "rangeTransfer": {
+    "requests": 3,
+    "bytes": 3529668,
+    "fullStreamRejected": false
+  }
+}

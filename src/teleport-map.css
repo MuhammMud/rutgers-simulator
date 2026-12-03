@@ -1,0 +1,33 @@
+.teleport-map{box-sizing:border-box;width:min(1040px,calc(100vw - 48px));max-width:none;height:min(840px,calc(100dvh - 44px));max-height:none;margin:auto;padding:24px;border:1px solid #b9ad8b;border-radius:14px;background:#f8f1df;color:#344636;box-shadow:0 22px 90px #152c2866;overflow:hidden;font-family:Arial,sans-serif}
+.teleport-map[open]{display:flex;flex-direction:column;gap:12px}
+.teleport-map::backdrop{background:#142b27aa;backdrop-filter:blur(5px)}
+.teleport-map-heading{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.teleport-map-eyebrow{font-size:9px;letter-spacing:1.8px;color:#7f765d;margin:0 0 5px}
+.teleport-map h2{font:34px Georgia,serif;letter-spacing:-.7px;margin:0;color:#344636}
+.teleport-map #teleport-map-help{margin:0;font-size:12px;line-height:1.5;color:#6b705b}
+.teleport-map button{font:12px Arial,sans-serif;cursor:pointer}
+.teleport-map button:focus-visible,.teleport-map-trigger:focus-visible{outline:3px solid #9d5363;outline-offset:3px}
+.teleport-map .teleport-map-close{width:38px;height:38px;flex-shrink:0;border-radius:50%;border:1px solid #cbbfa2;background:#eee5ce;color:#555e4b;font-size:27px;line-height:1}
+.teleport-map-body{display:grid;grid-template-columns:minmax(0,1fr) 225px;gap:17px;flex:1;min-height:0}
+.teleport-map-sheet{min-height:0;position:relative;background:#eeead4;border:1px solid #c6c6ab;border-radius:8px;overflow:hidden}
+.teleport-map-sheet canvas{display:block;width:100%;height:100%;cursor:crosshair}
+.teleport-map-north{position:absolute;top:13px;right:15px;pointer-events:none;font:13px Georgia,serif;color:#53684c;background:#faf4e1df;border-radius:20px;padding:6px 9px}
+.teleport-map-legend{position:absolute;left:10px;bottom:9px;display:flex;gap:13px;flex-wrap:wrap;font-size:9px;background:#faf4e1ee;padding:7px 10px;border-radius:5px;pointer-events:none}
+.teleport-map-legend span{display:flex;align-items:center;gap:6px}
+.teleport-map-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;border:1px solid #fff7e3}
+.teleport-map-you{background:#284f4b}.teleport-map-destination{background:#962f3b}
+.teleport-map-places{display:flex;flex-direction:column;min-height:0}
+.teleport-map-places h3{font:19px Georgia,serif;margin:5px 0 12px}
+.teleport-map-place-list{overflow:auto;padding:3px 5px 6px 3px;min-height:0;scrollbar-color:#b9b79b transparent}
+.teleport-map .teleport-map-place{display:flex;align-items:center;gap:9px;text-align:left;width:100%;padding:10px 8px;border-radius:5px;background:transparent;color:#4b5844;border:1px solid transparent;margin-bottom:3px;line-height:1.35}
+.teleport-map-place>span:first-child{display:flex;justify-content:center;align-items:center;flex-shrink:0;width:21px;height:21px;border-radius:50%;background:#a86450;color:#fff7e3;font-size:10px}
+.teleport-map .teleport-map-place:hover{background:#eee6d0}.teleport-map .teleport-map-place[aria-pressed=true]{background:#eadbc9;border-color:#b87969;color:#743438}
+.teleport-map-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:2px}
+.teleport-map-status{font-size:12px;line-height:1.5;margin:0;min-height:18px;color:#5b624e}
+.teleport-map .teleport-map-go{padding:13px 28px;border:1px solid #822e38;border-radius:6px;background:#942f3c;color:#fff8e6;font-weight:bold;white-space:nowrap}
+.teleport-map .teleport-map-go:disabled{cursor:not-allowed;background:#d9d3bf;color:#8d8e7b;border-color:#cfccb7}
+.teleport-map-credit{margin:0;color:#88826d;font-size:9px;line-height:1.35}
+#map-panel .teleport-map-trigger{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;padding:9px 8px;border:1px solid #b8c0a4;border-radius:4px;background:#e7e8d5;color:#41533d;font-size:10px;cursor:pointer}
+.teleport-map-trigger kbd{padding:2px 4px;margin:0;color:#526247;background:#f7f2e3;border:1px solid #c2c7b0}
+@media(max-height:690px){.teleport-map{padding:17px;gap:9px!important}.teleport-map h2{font-size:28px}.teleport-map .teleport-map-place{padding:8px}.teleport-map-body{grid-template-columns:minmax(0,1fr) 210px}}
+@media(max-width:700px){.teleport-map{width:calc(100vw - 24px);height:calc(100dvh - 24px);padding:16px}.teleport-map-body{grid-template-columns:minmax(0,1fr) 155px;gap:9px}.teleport-map-places h3{font-size:16px}.teleport-map .teleport-map-place{font-size:10px;padding:8px 4px;gap:6px}.teleport-map-legend{gap:7px;font-size:8px;left:5px;bottom:5px;padding:5px}.teleport-map-footer{gap:10px}.teleport-map .teleport-map-go{padding:12px 18px}.teleport-map h2{font-size:28px}}

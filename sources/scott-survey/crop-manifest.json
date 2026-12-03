@@ -1,0 +1,21 @@
+{
+  "sourceTile": "scott-area-2014-noaa.copc.laz",
+  "sourceSha256": "eff96cd9b7ed4def0b0ee5d5db0c8b70c9b1dec6b681a06fd9205b3f3efcef26",
+  "sourcePointCount": 9106143,
+  "cropPointCount": 30097,
+  "cropBoundsMetres": {
+    "minX": -57,
+    "maxX": 57,
+    "minZ": -64,
+    "maxZ": 38
+  },
+  "operation": "Spatial subset only; point coordinates, classifications and CRS preserved. COPC index discarded; ordinary LAZ container written.",
+  "retrieved": "2026-12-01",
+  "sourceUrl": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/4921/20140322_usgsnj_18twk460820.copc.laz",
+  "sourceOriginalFilename": "20140322_usgsnj_18twk460820.copc.laz",
+  "surveyYear": 2014,
+  "cropSha256": "1db4b6bb57f9ca62b815dfd8bbcdb16b6d9fdc20d69e5cc008a400bb5b6af6e2",
+  "cropHorizontalEPSG": 6347,
+  "cropVerticalEPSG": 5703,
+  "cropUnits": "metre"
+}

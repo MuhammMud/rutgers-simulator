@@ -1,0 +1,307 @@
+{
+  "version": 1,
+  "scope": "College Avenue first broad pass; Busch, Livingston and Cook/Douglass are future phases",
+  "downloaded": "2026-12-01",
+  "bounds": {
+    "minX": -650,
+    "maxX": 245,
+    "minZ": -720,
+    "maxZ": 255
+  },
+  "geographicSourceBounds": [
+    -74.4565,
+    40.4945,
+    -74.4428,
+    40.5073
+  ],
+  "coordinateSystem": {
+    "origin": {
+      "lat": 40.4997,
+      "lon": -74.4477
+    },
+    "units": "metres",
+    "x": "east",
+    "z": "south",
+    "compression": false
+  },
+  "landmarks": [
+    {
+      "id": "queens",
+      "name": "Old Queens",
+      "sourceName": "Old Queens",
+      "style": "oldQueens",
+      "osmId": 251382204,
+      "rutgersBuildingNumber": 3000,
+      "rutgersObjectId": 1,
+      "sourceGeometry": "OSM footprint; Rutgers GIS cross-check for identity only",
+      "center": {
+        "x": 117.199,
+        "z": 105.779
+      },
+      "spawn": {
+        "x": 119,
+        "z": 158,
+        "yaw": 0.058,
+        "pitch": 0.09,
+        "description": "The historic heart of College Avenue"
+      },
+      "heightStatus": "Authored estimate; no lidar height import for this expansion",
+      "facadeStatus": "Reference-informed original model; not a construction survey"
+    },
+    {
+      "id": "chapel",
+      "name": "Kirkpatrick Chapel",
+      "sourceName": "Kirkpatrick Chapel",
+      "style": "kirkpatrick",
+      "osmId": 251381943,
+      "rutgersBuildingNumber": 3003,
+      "rutgersObjectId": 208,
+      "sourceGeometry": "OSM footprint; Rutgers GIS cross-check for identity only",
+      "center": {
+        "x": 158.906,
+        "z": 93.752
+      },
+      "spawn": {
+        "x": 184,
+        "z": 122,
+        "yaw": 0.747,
+        "pitch": 0.16,
+        "description": "Stone, steep roofs and a quieter lawn"
+      },
+      "heightStatus": "Authored estimate; no lidar height import for this expansion",
+      "facadeStatus": "Reference-informed original model; not a construction survey"
+    },
+    {
+      "id": "library",
+      "name": "Alexander Library",
+      "sourceName": "Archibald S. Alexander Library",
+      "style": "alexander",
+      "osmId": 251381216,
+      "rutgersBuildingNumber": 3107,
+      "rutgersObjectId": 235,
+      "sourceGeometry": "OSM footprint; Rutgers GIS cross-check for identity only",
+      "center": {
+        "x": -405.555,
+        "z": -564.377
+      },
+      "spawn": {
+        "x": -480.5,
+        "z": -523.9,
+        "yaw": -1.277,
+        "pitch": 0.16,
+        "description": "A different scale at the north end of campus"
+      },
+      "heightStatus": "Authored estimate; no lidar height import for this expansion",
+      "facadeStatus": "Reference-informed original model; not a construction survey"
+    },
+    {
+      "id": "studentcenter",
+      "name": "College Avenue Student Center",
+      "sourceName": "College Avenue Student Center",
+      "style": "studentCenter",
+      "osmId": 251382259,
+      "rutgersBuildingNumber": 3133,
+      "rutgersObjectId": 247,
+      "sourceGeometry": "OSM footprint; Rutgers GIS cross-check for identity only",
+      "center": {
+        "x": -376.334,
+        "z": -331.626
+      },
+      "spawn": {
+        "x": -327.044,
+        "z": -367.812,
+        "yaw": 2.182,
+        "pitch": 0.08,
+        "description": "Where the avenue meets campus life"
+      },
+      "heightStatus": "Authored estimate; no lidar height import for this expansion",
+      "facadeStatus": "Reference-informed original model; not a construction survey"
+    },
+    {
+      "id": "gym",
+      "name": "College Avenue Gym",
+      "sourceName": "College Avenue Gym",
+      "style": "gym",
+      "osmId": 251381434,
+      "rutgersBuildingNumber": 3097,
+      "rutgersObjectId": 169,
+      "sourceGeometry": "OSM footprint; Rutgers GIS cross-check for identity only",
+      "center": {
+        "x": -438.193,
+        "z": -391.252
+      },
+      "spawn": {
+        "x": -380,
+        "z": -434,
+        "yaw": 2.652,
+        "pitch": 0.21,
+        "description": "The gym and its long campus history"
+      },
+      "heightStatus": "Authored estimate; no lidar height import for this expansion",
+      "facadeStatus": "Reference-informed original model; not a construction survey"
+    },
+    {
+      "id": "honors",
+      "name": "Honors College",
+      "sourceName": "Honors College",
+      "style": "honorsCollege",
+      "osmId": 372377096,
+      "rutgersBuildingNumber": 3197,
+      "rutgersObjectId": 264,
+      "sourceGeometry": "OSM footprint; Rutgers GIS cross-check for identity only",
+      "center": {
+        "x": 37.078,
+        "z": -305.484
+      },
+      "spawn": {
+        "x": 18,
+        "z": -285,
+        "yaw": -0.841,
+        "pitch": 0.25,
+        "description": "Contemporary brick around a shared courtyard"
+      },
+      "heightStatus": "Authored estimate; no lidar height import for this expansion",
+      "facadeStatus": "Reference-informed original model; not a construction survey"
+    }
+  ],
+  "campusBuildingIds": [
+    251381212,
+    251381214,
+    251381216,
+    251381232,
+    251381236,
+    251381274,
+    251381304,
+    251381323,
+    251381373,
+    251381376,
+    251381378,
+    251381393,
+    251381397,
+    251381414,
+    251381430,
+    251381433,
+    251381434,
+    251381440,
+    251381535,
+    251381536,
+    251381571,
+    251381615,
+    251381673,
+    251381674,
+    251381699,
+    251381711,
+    251381712,
+    251381714,
+    251381721,
+    251381723,
+    251381725,
+    251381727,
+    251381757,
+    251381764,
+    251381776,
+    251381840,
+    251381846,
+    251381847,
+    251381848,
+    251381852,
+    251381855,
+    251381856,
+    251381915,
+    251381916,
+    251381924,
+    251381943,
+    251381951,
+    251381958,
+    251382098,
+    251382123,
+    251382139,
+    251382140,
+    251382144,
+    251382162,
+    251382195,
+    251382197,
+    251382198,
+    251382199,
+    251382200,
+    251382201,
+    251382204,
+    251382206,
+    251382210,
+    251382212,
+    251382226,
+    251382253,
+    251382255,
+    251382257,
+    251382258,
+    251382259,
+    251382265,
+    251382266,
+    251382267,
+    251382269,
+    251382270,
+    251382271,
+    251382272,
+    251382273,
+    251382275,
+    251382276,
+    251382286,
+    251382303,
+    251382314,
+    251382357,
+    251382367,
+    251382368,
+    251382375,
+    251382376,
+    251382380,
+    251382381,
+    251382382,
+    251382390,
+    251382394,
+    251382418,
+    251382419,
+    251382423,
+    251382428,
+    372377096,
+    436905035,
+    441863926,
+    441863927,
+    1318545850,
+    1386429801,
+    251381326,
+    251382331
+  ],
+  "sourceCounts": {
+    "ways": 1675,
+    "buildingWays": 677,
+    "pointFeatures": 26,
+    "rutgersCrossCheckFeatures": 112,
+    "resolvedBuildingRelations": [
+      19181000,
+      19181001
+    ]
+  },
+  "sources": {
+    "osm": {
+      "file": "sources/college-avenue/osm-expanded.xml",
+      "manifest": "sources/college-avenue/download.json",
+      "license": "ODbL 1.0",
+      "attribution": "\u00a9 OpenStreetMap contributors"
+    },
+    "rutgers": {
+      "file": "sources/college-avenue/rutgers-buildings.json",
+      "service": "https://services7.arcgis.com/tw1Lbqbml2quI9YZ/ArcGIS/rest/services/Rutgers_University_Buildings/FeatureServer/61",
+      "role": "Identity and coverage cross-check; no automatic footprint replacement",
+      "reuse": "Archived university GIS metadata permits copying with attribution appreciated"
+    }
+  },
+  "limitations": [
+    "Map data may lag current campus conditions. These are source footprints, not verified as-built geometry.",
+    "Expanded landmarks use estimated heights and authored facade details; only Scott retains its earlier historical lidar-derived roof model.",
+    "Review spawns are authored exterior viewpoints, not surveyed entrances or navigation instructions.",
+    "The map remains at local metre scale; no distance compression is implemented.",
+    "Terrain remains flat. Standalone OSM tree records in this broad extract lie outside the campus walking bounds; College Avenue planting is not a surveyed inventory.",
+    "Simple closed single-outer building relations are resolved; multipolygons with holes or multiple outer rings are not assembled.",
+    "Brower Commons remains in the mapped source, but Rutgers reports dining closure and a demolition/redevelopment project. Physical completion/current site status is unverified; render only dated context, not active dining."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "title": "2014 USGS CMGP Lidar: Post Sandy (New Jersey), NOAA delivery",
+  "sourceAgency": "U.S. Geological Survey",
+  "distributor": "NOAA Office for Coastal Management",
+  "tile": "20140322_usgsnj_18twk460820.copc.laz",
+  "downloadURL": "https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/4921/20140322_usgsnj_18twk460820.copc.laz",
+  "metadataURL": "https://www.fisheries.noaa.gov/inport/item/49867",
+  "metadataXMLURL": "https://www.fisheries.noaa.gov/inport/item/49867/iso19115",
+  "retrieved": "2026-12-01",
+  "datasetAcquisitionWindow": [
+    "2014-03-21",
+    "2014-04-21"
+  ],
+  "filenameDate": "2014-03-22",
+  "sourceSizeBytes": 45563436,
+  "sourcePointCount": 9106143,
+  "sourceSha256": "eff96cd9b7ed4def0b0ee5d5db0c8b70c9b1dec6b681a06fd9205b3f3efcef26",
+  "horizontalCRS": {
+    "name": "NAD83(2011) / UTM zone 18N",
+    "epsg": 6347,
+    "unit": "metre"
+  },
+  "verticalCRS": {
+    "name": "NAVD88 height",
+    "epsg": 5703,
+    "unit": "metre"
+  },
+  "CRSVerification": "Read from the downloaded COPC LAS header; not inferred from the delivery folder or the newer survey.",
+  "crop": "scott-crop.laz",
+  "cropPointCount": 30097,
+  "cropClasses": {
+    "1": "unclassified",
+    "2": "ground"
+  },
+  "accessConstraints": "None",
+  "useConstraintsSummary": "Reuse permitted; survey-time surface conditions may differ from current conditions. USGS acknowledgement appreciated.",
+  "attribution": "U.S. Geological Survey; NOAA Office for Coastal Management, distributor.",
+  "licensingBasis": "Public-domain federal survey data; NOAA source metadata archived alongside this record.",
+  "limitations": [
+    "Historical acquisition; not current campus conditions.",
+    "Not a facade model or tree inventory.",
+    "Derived sample ranges and model choices are documented separately.",
+    "No endorsement by data providers."
+  ]
+}

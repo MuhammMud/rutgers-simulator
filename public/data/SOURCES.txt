@@ -1,0 +1,736 @@
+RUTGERS SIMULATOR — FIRST WALK / SOURCE & ACCURACY NOTICE
+
+Unofficial alumni prototype. Not a Rutgers University product.
+
+MAP DATA
+© OpenStreetMap contributors, licensed under ODbL 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+Downloaded December 1, 2026 using the public map API:
+https://api.openstreetmap.org/api/0.6/map?bbox=-74.4500,40.4978,-74.4440,40.5015
+The preserved source is sources/osm.xml. The filtered derivative database is
+public/data/osm.json, distributed under the same ODbL terms. Source way IDs
+and tags are retained. Run npm run data:prepare to regenerate it.
+OSM road/path centrelines, park outlines and most building footprints are used.
+Scott Hall's runtime footprint uses the Rutgers GIS feature described below;
+its original OSM feature remains preserved in the extract.
+No map tiles, satellite images, street-view photographs or Stanford assets
+are bundled as runtime imagery. Photographic references are study-only.
+Building multipolygon relations are not reconstructed. Water relations are
+assembled for the wider v0.15 context; tagged tree nodes inform campus planting.
+
+SCOTT HALL HISTORICAL MEASUREMENTS — v0.7
+Roof geometry is now informed by the 2014 USGS CMGP Post Sandy lidar survey,
+distributed by NOAA Office for Coastal Management. These measurements record
+historical conditions, not a survey of today's campus. No current tree species,
+trunk position or inventory accuracy is claimed from these data.
+https://www.fisheries.noaa.gov/inport/item/49867
+https://noaa-nos-coastal-lidar-pds.s3.amazonaws.com/laz/geoid18/4921/20140322_usgsnj_18twk460820.copc.laz
+Credit: U.S. Geological Survey; NOAA Office for Coastal Management, distributor.
+Public-domain federal data. NOAA metadata lists no access constraints, permits
+use and warns that conditions may have changed since acquisition. No endorsement.
+
+Retrieved December 1, 2026. The complete source tile is retained outside the
+browser build; a 30,097-point crop, metadata, hash and preparation scripts are
+included in the source project under sources/scott-survey/ and scripts/.
+The browser uses public/data/scott-survey.json, a compact derived record.
+The imported file uses NAD83(2011) / UTM zone 18N (EPSG:6347) and NAVD88 height
+(EPSG:5703), with metre units horizontally and vertically. Roof levels/setbacks
+are selected from measured returns; facade detail and vegetation are authored.
+The raw USGS survey and Rutgers feature are independent of the OSM extract.
+The combined derived scott-survey.json record includes an OSM analysis frame;
+it is distributed under ODbL 1.0 with the above source credits retained.
+
+GEOGRAPHIC LIMITS
+Local equirectangular projection centred on 40.4997 N, 74.4477 W, metre units.
+Scott's principal roof measurements use the dated survey described above;
+other building heights remain estimates. Road widths, windows, facade materials,
+Scott sign, Yard tower tier, screen, lawn, furniture and planting details are
+interpretive approximations. OSM level counts inform some estimated heights.
+Terrain now follows USGS bare-earth grades with interpreted foundation leveling.
+Gym and five mapped stairways have walking surfaces; other steps remain simplified.
+No building interiors. Exact thresholds, retaining walls and stacked bridge levels
+are not fully reconstructed. Earlier version notes below remain historical.
+Source footprints are preserved in the original data; decorative projections
+and interpreted roof divisions are separately modeled. Low fences and street
+infrastructure are omitted. Path coverage may be incomplete. This is not a
+navigation, engineering or present-day survey map.
+
+RUTGERS GIS COMPARISON
+Rutgers authoritative building service is accessible. ArcGIS item metadata
+explicitly permits copying for reference and appreciates source citation;
+accuracy is not guaranteed. Its metadata is archived in
+sources/rutgers-gis-metadata.json. Scott's raw layer-61 feature (building 3038,
+object 203) is preserved in sources/scott-survey/rutgers-scott.json for comparison
+with OSM and lidar. Its closer agreement with the historical frontage roof
+returns supports choosing the Rutgers outline for Scott's model, collisions and
+mini-map. This local check does not certify all outlines or current conditions.
+Other buildings retain OSM geometry. The layer has footprints, not heights.
+https://services7.arcgis.com/tw1Lbqbml2quI9YZ/ArcGIS/rest/services/Rutgers_University_Buildings/FeatureServer/61
+https://www.arcgis.com/sharing/rest/content/items/19609d0caf974b168826940822746a57?f=pjson
+Credit: GIS Services, Planning Development & Design, Institutional Planning &
+Operations, Rutgers University.
+
+INVESTIGATED SOURCES NOT USED AS MEASUREMENTS
+The newer USGS NJ_NE6County_B23 H8D16 tile (project acquisition 2023–2025) was
+located, but the download was incomplete after source throttling. Its archived
+metadata/product record documents availability only; no geometry uses the
+partial download. That newer file uses US survey feet, unlike the metre-based
+2014 source actually imported.
+Rutgers' public TreePlotter inventory is a promising reference, but an open
+export/reuse license was not established. No inventory records were imported.
+https://urbanforestry.rutgers.edu/campus-tree-inventory/
+
+ARCHITECTURAL REFERENCES (consulted, not copied or bundled)
+https://theyardru.com/
+https://www.islandfacades.com/portfolio/sojourner-truth-apartments-at-the-yard
+https://commons.wikimedia.org/wiki/File:Scott_Hall.JPG
+https://newbrunswick.rutgers.edu/student-life/explore-campuses/college-avenue
+These informed simple massing/material decisions, not a measured recreation.
+No third-party photos, logos, fonts or 3D models are included in the game.
+All generated geometry / facade styling was authored for this prototype.
+
+SOFTWARE
+Three.js (MIT), Vite (MIT), Playwright (Apache-2.0).
+The full Three.js runtime MIT notice is bundled at /data/THIRD_PARTY_NOTICES.txt.
+Installed dependency license files and exact versions are in node_modules and
+package-lock.json. Public release authorized by the project creator on December 3, 2026.
+Original-project reuse terms: /LICENSE.txt; creator and repository: /CREDITS.txt.
+
+V0.2 ARCHITECTURAL STUDY (December 1, 2026)
+Additional visual references:
+https://www.elkus-manfredi.com/project/rutgers-university-sojourner-truth-apartments/
+https://rs.locationshub.com/Home/LocationDetail?rsLocationId=097-10197450
+Detailed reference-to-model decisions, estimates, viewpoints and image-use
+limits are recorded in REFERENCES.md in the source project. Reference photos
+are not bundled. Facades and procedural textures are newly authored.
+Yard wing heights, Scott Hall bays, Murray Hall trim and tree shapes remain
+interpretations; Van Dyck/Milledoler use approximate shared historic styling.
+
+V0.3 WORLD QUALITY PASS
+The Yard's lower wings and Milledoler Hall were revised against additional
+photographic references listed in REFERENCES.md. Models remain unsurveyed
+interpretations. New leaf textures, masonry, paving, bark and panel surfaces
+are generated original assets. Sky rendering uses the installed Three.js Sky
+addon under its package license. All photos remain reference-only, not bundled.
+The local map still uses real metre coordinates. Compressed longer journeys are
+an approved design possibility, not implemented or represented as 1:1 data.
+
+V0.4 SCOTT HALL PILOT
+Only Scott's street frontage and approach receive the new architectural and
+planting treatment. Photo-informed details and all remaining estimates are
+recorded in REFERENCES.md. New brick, stone, concrete, mulch and leaf textures
+are original procedural assets. Local glass reflections are rendered from the
+game scene once at startup. No new third-party media is bundled. A separate
+frontage collision envelope covers projected details; OSM data is unchanged.
+The shared afternoon lighting direction also changes the wider campus view.
+
+V0.7 DATA PIPELINE REFERENCE
+The public Stanford Open Campus Map dataset's source table describes a layered
+workflow combining OSM, lidar, terrain, a planting inventory and authored facade
+detail. We have not established that it is the exact dataset used by
+stanfordsimulator.com. No Stanford dataset geometry, code or assets are included.
+https://huggingface.co/datasets/Alexanderyue/stanford-open-campus-map/blob/main/sources/sources.tsv
+See REFERENCES.md for the distinction between measured roof geometry, historical
+conditions, authored appearance and the local source-alignment decision.
+
+
+V0.8 COLLEGE AVENUE EXPANSION — December 1, 2026
+User-authorized broader College Avenue phase; other three campus areas follow
+later. Original raw sources/osm.xml and the v0.7 runtime snapshot at
+sources/college-avenue/v07-runtime-osm.json remain unchanged. The current wider
+OSM extract is sources/college-avenue/osm-expanded.xml, downloaded through:
+https://api.openstreetmap.org/api/0.6/map?bbox=-74.4565,40.4945,-74.4428,40.5073
+Its exact source size, checksum, date and bounds are in
+sources/college-avenue/download.json. OSM attribution and ODbL 1.0 continue to
+apply to public/data/osm.json and the map-derived college-avenue.json manifest.
+Run scripts/prepare-data.py then scripts/prepare-college-avenue.py to regenerate
+both files offline. The expanded extract contains 1,628 retained ways and 26
+standalone tree/bench point features. The standalone trees fall outside the
+College Avenue walking bounds; they do not establish campus planting locations.
+
+Brower Commons and Stonier Hall use single-outer-ring building relations in
+this OSM snapshot. Their preserved outer way IDs and sourceRelationId fields
+retain provenance; no courtyard holes were filled. Other relation types and
+multi-outer/inner-ring assemblies remain excluded by this simple importer.
+
+Rutgers' permitted public building service was queried within the same bounding
+box: 112 source features are preserved in sources/college-avenue/rutgers-buildings.json.
+The six newly studied landmarks were matched by building identity. This does not
+validate every GIS shape, and their OSM footprints were not blindly replaced.
+Credit: GIS Services, Planning Development & Design, Institutional Planning &
+Operations, Rutgers University. Existing archived reuse/accuracy terms apply.
+
+Old Queens, Kirkpatrick Chapel, Alexander Library, College Avenue Student Center,
+College Avenue Gym and Honors College use retrieved mapped footprints but authored
+height/facade studies. No new lidar heights are claimed for this broader pass.
+The existing Scott 2014 measurement record remains unchanged. Full-height
+accuracy, present-day construction conditions, terrain grades and plant species
+are not established. Review viewpoints are authored, not surveyed entrances.
+
+Brower Commons status requires care: Rutgers reports dining closure and a
+building demolition/redevelopment project. The public project page does not
+establish physical completion at this retrieval date. Its mapped building can
+only be treated as dated context, without an active-dining claim or an assumed
+completed replacement quad:
+https://construction.rutgers.edu/brower-commons-demo
+https://ipo.rutgers.edu/university-facilities/articles/atrium
+
+V0.9 ROUTE ARCHITECTURE (December 1, 2026)
+Additional individually authored exterior studies use existing OSM ways:
+Winants 251382394; Zimmerli 251382381; Academic West 441863926; Academic East 441863927.
+Rutgers and architect photographs are visual references only (REFERENCES.md).
+No reference photographs are bundled. Heights, roof forms, facade details and
+planting are estimates. Academic terraces and Zimmerli renovated entrance grades
+are not reconstructed; terrain remains flat. No additional lidar measurements.
+
+V0.10 CAMPUS BANNERS (December 1, 2026)
+The user's requested in-world R/RUTGERS banners are an original canvas drawing
+based on visible campus fixtures, not an imported official logo/photo asset.
+Reference: Rutgers University Academic Affairs 2023 Old Queens banner photograph:
+https://academicaffairs.rutgers.edu/
+https://academicaffairs.rutgers.edu/sites/default/files/styles/4x3_full_1024_1x/public/2023-09/LG_NR23RBannersOQC4745N.jpg
+Rutgers marks remain university trademarks. Its visual identity policy does not
+provide an open asset license: https://communications.rutgers.edu/brand-policies/visual-identity
+This local scene depiction does not claim official endorsement or public branding
+permission. This supersedes earlier blanket 'no logos' descriptions for campus
+scenery only; the unofficial project's own identity remains unchanged.
+
+V0.10 MALL ARCHITECTURE AND LANDSCAPE (December 1, 2026)
+Murray OSM way 251382144 and Van Dyck way 251382375 retain their exact mapped
+body outlines. Original models use university-hosted visual references; no
+photograph is bundled. Full source/uncertainty record: MALL_REFERENCES.md in the
+project. Murray references:
+https://wh.sas.rutgers.edu/images/banners/webp/Murray_Hall.webp
+https://wp.rutgers.edu/images/Murray-1.png
+Van Dyck: https://www.physics.rutgers.edu/dept/history/robbins/chapt07.pdf
+Figure 21, printed page 76 / PDF page 13, undated historical photograph.
+Current facade details are unverified. Heights, roof profiles and architectural
+ornament are authored estimates, not imported survey measurements.
+The 360-tree campus plan, 21 beds, 134 shrubs and 252 perennials are original
+planting compositions constrained by source features. Supplemental pedestrian
+verges are explicitly authored zones, not mapped greens or a tree inventory.
+Scott's separate historical 2014 survey model/planting remains unchanged.
+Lanterns are original single-headed interpretations of the tapered fixture
+style in the banner photograph; placement, dimensions and counts are estimated.
+
+V0.11 HERITAGE EXTERIORS, PUBLIC SPACE AND WEATHER (December 1, 2026)
+Original individual models now cover Milledoler (251382139), New Jersey Hall
+(251382162), Voorhees Hall (251382382), Geology Hall (251381757), Van Nest Hall
+(251382376), and Schanck Observatory (251382275). OSM bodies remain the positional
+basis. Rutgers photographs were inspected as references, not bundled assets.
+See HERITAGE_REFERENCES.md and QUEENS_REFERENCES.md in the project for exact
+reference URLs, photo dates, roof decisions and uncertainties. Schanck's OSM
+outline is a coarse envelope; its two fitted octagonal volumes are estimates.
+No new elevation survey was imported. Rear facades and flat ground remain limits.
+Mapped pedestrian area polygons now receive filled paving; court surface colors,
+42 garden pockets and rest-point furnishings are authored interpretations.
+Materials, bike geometry, bins, cloud and precipitation shaders are original.
+
+CURRENT WEATHER: Open-Meteo model-derived current data for the fixed campus
+latitude40.4997, longitude-74.4477. Requests refresh every15 minutes while the
+page is visible. Source timestamp, current/cached/fallback status are displayed.
+Records older than90 minutes or more than15 minutes in the future are rejected.
+Data: CC BY4.0, https://creativecommons.org/licenses/by/4.0/
+Credit: Open-Meteo, https://open-meteo.com/
+Documentation: https://open-meteo.com/en/docs
+Service terms: https://open-meteo.com/en/terms
+The free hosted API is used for this noncommercial local prototype; this is not
+an on-campus weather station or a guarantee of present physical conditions.
+Weather values drive original stylized cloud cover, wind, fog, rain/snow and
+night shading. No snow accumulation, exact astronomical sun position, seasonal
+foliage, dynamic cloud shadows or frequently recaptured reflection is claimed.
+Synthetic test weather is explicitly labeled in evidence and is not live data.
+
+v0.12 Scott–Voorhees Mall landscape art (December 1, 2026):
+See PILOT_LANDSCAPE_REFERENCES.md for inspected Rutgers primary photographs,
+dates, and limitations. Original procedural foliage, plants, path detailing and
+slatted benches; no external model, photo texture or supplied style image bundled.
+OSM alignment/source IDs unchanged. Path widths, planting, seating and paving
+are interpreted; a small bounded seating backdrop is explicitly authored outside
+mapped green coverage. No geography compression or new terrain survey applied.
+
+V0.13 OPTIONAL MALL WALK AND AMBIENT STUDENTS (December 1, 2026)
+Arrival/discovery path follows source ways 182887272, 182887136 and 182887162.
+Source coordinates/building outlines unchanged; no distance compression.
+Murray and Milledoler observations derive from the existing references recorded
+in MALL_REFERENCES.md and HERITAGE_REFERENCES.md. No new survey imported.
+All student meshes, clothing, animation and appearances are original authored
+geometry using Three.js. They are fictional ambient scenery, not live occupancy,
+real student identities or multiplayer. Walking segments follow clear source
+paths; gathering places and activities are interpreted. No external character
+models, textures or user reference-image assets are bundled.
+
+V0.14 MALL VISUAL AND ROOF FINISH (December 1, 2026)
+Original curved tree scaffolds, leaf clusters, locally procedural turf and
+fictional student clothing/poses refine the same pilot. Source positions and
+landscape constraints unchanged. These are not surveyed plant/people data.
+Murray (251382144), Van Dyck (251382375) and Milledoler (251382139) keep existing
+roof topology with original ridge/hip/eave trim and slope-aligned slate; Murray
+cupola seams and Milledoler eyebrow hoods use existing Rutgers photo references.
+See ROOF_FINISH_NOTES.md, MALL_REFERENCES.md and HERITAGE_REFERENCES.md.
+Graduate School context ways 251381846 and 251381847 receive restrained authored
+coping on existing estimated flat roofs; no measured or photo-verified roof
+reconstruction is claimed. Rear roof volumes, pitches and facade details remain
+interpretive. No new survey, third-party assets, photo textures or source changes.
+
+
+V0.15 BROADER COLLEGE AVENUE AND NEW BRUNSWICK (December 1, 2026)
+Expanded official OpenStreetMap snapshot, preserved in sources/surroundings:
+https://api.openstreetmap.org/api/0.6/map?bbox=-74.465,40.487,-74.434,40.514
+https://api.openstreetmap.org/api/0.6/relation/6428945/full
+Map data © OpenStreetMap contributors, ODbL 1.0 (links above).
+public/data/surroundings.json retains source IDs and tags; the original XML,
+checksums and offline derivation script are preserved in the project. It adds
+surrounding building outlines, road centrelines, water and park/woodland boundaries.
+The Raritan's six original island rings lie outside this crop. Current cropped
+river geometry therefore contains no islands, not a claim about the whole river.
+Building ways only; broader building multipolygon relations remain unassembled.
+
+The existing College Avenue source filter now retains its 47 mapped surface
+parking ways. Rendering is limited to eligible visible lots. Stripes, parked
+cars, street lamps, curbs, door/window details, small residential roof shapes,
+storefront treatments and planting groups are original authored interpretations.
+No verified business identities or current occupancy are represented. Explicit
+building height/level tags are used where available; other heights are estimates.
+The wider context is background scenery, not an expanded playable boundary.
+No geographic compression, terrain survey, other-campus construction, copied
+simulator assets, Street View imagery or third-party models were added.
+See SURROUNDINGS_SOURCES.md for exact provenance and limitations.
+
+
+V0.16 STUDENT CENTER PART-BY-PART REFINEMENT (December 1, 2026)
+Official reference inspected:
+https://sca.rutgers.edu/student-centers/our-centers/college-ave-student-center
+https://sca.rutgers.edu/sites/default/files/2023-02/MW2_9238-X4_0.jpg
+Rutgers retains photograph rights. Study-only use: no image pixels, textures or
+logo files are bundled. Original brown-brick material, dark framed entrance,
+paired glazed doors and red mixed-case name follow visible entrance cues.
+Upper floors, roof level, parapet construction and window placement remain
+provisional. OSM footprint 251382259 and existing building height are retained.
+
+Adjacent seating/bicycle pockets, low planting and fictional sidewalk students
+are original interpretations constrained by source geometry and final obstacles.
+The official page confirms bike facilities but does not locate these modeled
+fixtures. Sidewalk source ways include 961788921 and 961788922. Paint appears
+only on OSM ways tagged as marked crossings; exact stripe design is authored.
+No new map extract, geographic compression, survey or public deployment.
+See STUDENT_CENTER_NOTES.md for decisions and remaining uncertainty.
+
+
+V0.17 GYM–ALEXANDER LIBRARY AND FRESHNESS CHECK (December 1, 2026)
+Official Library exterior reference (capture date unknown; storage path 2021-05):
+https://www.libraries.rutgers.edu/new-brunswick/visit-study/locations/alexander-library
+Gym restoration reference (project/photo dates not supplied):
+https://www.edacontractors.com/projects/rutgers-university-college-avenue-gym
+Dated confirmation of Alexander outdoor pickup lockers operational by Sept 2, 2025:
+https://agenda.libraries.rutgers.edu/from-idea-to-reality-rutgers-university-libraries-roll-out-24-7-lockers/
+The locker article's photo is Carr Library; Alexander placement/design is interpreted.
+Fall 2026 official campus map cross-check (includes Lot 35 opposite Student Center):
+https://storage.googleapis.com/rutgers-campus-map-assets-prod/rutgers-pdf-maps/Rutgers-University-New-Brunswick-College-Avenue.pdf
+Map/photo references are study-only, not bundled assets. Rutgers/EDA retain image
+rights. Original geometry/materials interpret visible building cues; footprint IDs
+251381434 and 251381216 retain existing coordinates and ODbL source notices.
+No new geographic compression, height survey, third-party assets or deployment.
+New public-edge furniture, planting and fictional students are authored scenery.
+Retrieved December 2026 does not mean surveyed/photographed December 2026. OSM way
+last edits: Gym 2020-02-29; Library 2025-02-07; Student Center 2023-11-10. Last edits
+may change tags only. Pending redevelopment announcements are not as-built evidence.
+See SOURCE_FRESHNESS.md, GYM_LIBRARY_NOTES.md and LIBRARY_WALK_NOTES.md.
+
+
+V0.18 LAYOUT AUDIT (December 1, 2026)
+Full visual campus-layout cross-check against the official Fall 2026 map:
+https://storage.googleapis.com/rutgers-campus-map-assets-prod/rutgers-pdf-maps/Rutgers-University-New-Brunswick-College-Avenue.pdf
+Rutgers GIS outline comparison uses archived permitted-reference features and
+credits GIS Services, IP&O, Rutgers University. Service last edit Jan31,2025 is
+not a per-building observation date. OSM coordinates remain unchanged (Scott's
+previously reviewed GIS override retained); local metre scale is approximate.
+Zimmerli recessed entrance corrected using OSM node4404640335 and Rutgers photo
+study, corroborated by https://zimmerli.rutgers.edu/visit/accessibility .
+Tunnel=yes roads no longer become ground-level pavement. Parking=multi-storey
+now selects deck treatment; 3-level9.9m fallback remains estimated. Elevated
+Pell/Hegeman link is lifted off ground with provisional3.3m clearance and removed
+from ground collision. Original geometry; no new image/model assets imported.
+https://scarletknights.com/documents/download/2025/9/4/CAGEAP.pdf
+Gym aerial reference is study-only (contains Google imagery), capture date unknown.
+It shows omitted Lot30 canopies; these are not yet reconstructed. See MAP_AUDIT.md
+for source disagreements, dated-source limits and remaining accuracy gaps.
+
+
+V0.19 STUDENT CENTER / LOT30 ACCURACY REFINEMENT (December 1, 2026)
+Wider official StudentCenter reference, captured Oct25,2021 per image EXIF:
+https://sca.rutgers.edu/bldg-resources
+https://sca.rutgers.edu/sites/default/files/inline-images/i-v8NwW8t-X5-2.jpg
+Undated NJfilm-location plaza reference:
+https://rs.locationshub.com/Home/LocationDetail?rsLocationId=097-10197423
+https://nj.reel-scout.com/up_images/3/5289673.jpg
+These establish distinct main/low Atrium forms and the overhang; precise heights,
+internal partition, roof profile, main-door center and furniture remain estimates.
+OSM251382259 outline retained; path972908904 anchors the reopened buildingpassage.
+Model ground partitions also define collision. Forecourt is original, source-
+constrained paving/café geometry; no photo pixels or official seal asset included.
+
+Lot30 source outline182887284 and access aisles preserved. Canopies confirmed by:
+https://www.rutgers.edu/news/rutgers-celebrates-leadership-role-embracing-solar-energy
+https://ipo.rutgers.edu/news/parking-advisory/schedule
+Rutgers/NickRomanenko Oct2023 eventphotos are study-only. Original steel/panel
+geometry fits mapped parking channels, but rows/heights/modulecounts/occupancy
+are NOT surveyed. No Google imagery was digitized or bundled. Cars are fictional.
+Sources/limitations: STUDENT_CENTER_NOTES.md, LOT30_NOTES.md, SC_FORECOURT_NOTES.md.
+
+
+v0.20 — Stonier, Mettler and Lot35 (reviewed December1,2026)
+Stonier OSM outer251382331; Mettler251382123; Lot35 182587762.
+Horizontal source positions retained; new original exterior art replaces context.
+Rutgers Residence Life source pages:
+https://ruoncampus.rutgers.edu/living-on-campus/college-ave/stonier-hall
+https://ruoncampus.rutgers.edu/living-on-campus/college-ave/mettler-hall
+Original exterior assets RL_HeroBanner_Stonier_SP22.jpeg and
+RL_HeroBanner_Mettler_SP22.jpeg: edit metadata Jan24,2022; capture date unknown.
+Stonier official floor plans1–5 support main/wing floor-count differences;
+plan5 metadata createdFeb16,2009 / modifiedDec7,2016, not a 2022 survey.
+Mettler Rutgers/ISES assessment inspected July24,2014:
+https://ipo.rutgers.edu/intranet/iwms/fca/fcareports-mettlerhall
+Dated facade/roof photographs establish historic forms, not current condition.
+Photos/plans are private study references only; no third-party image assets
+redistributed. Model heights, facade/window spacing and lesser-known elevations
+remain authored estimates. See STONIER_NOTES.md and METTLER_NOTES.md in project.
+Lot35 outline and access driveway320747259 / aisles320747261,320747262 retained.
+Stalls, curb dimensions, low planting and parked cars are original interpretations;
+no current occupancy or surveyed parking layout claimed. Unresolved adjacent
+covered structures are not represented as Lot30 solar arrays. See LOT35_NOTES.md.
+
+
+v0.21 — Brower, covered walks, CILRU, Panera and transit shelter
+Reviewed December 1, 2026. Existing source footprints retained.
+Brower 251381326: Rutgers FCA (2014 assessment; 2013 exterior photos;2015plans)
+https://ipo.rutgers.edu/intranet/iwms/fca/fcareports-browercommons
+Current Rutgers FAQ confirms remediation/construction, not completed demolition:
+https://free-expression.rutgers.edu/faq
+Brower is a dated exterior interpretation, not active dining/current work-zone plan.
+Covered roof ways1390124098/1390124099: historical Brower assessment, official
+Stonier exterior and wider2019plaza photograph; heights/support details estimated.
+No roof slab is a ground collision. Column positions and paving extents authored.
+CILRU251381397: current122CollegeAve identity supersedes rawOSMformerCLAC name.
+https://www.cilru.org/contact
+https://clac.rutgers.edu/about-us
+Rutgers opening photos support brick house/columned arched porch; mainhiproof
+is provisional from Foursquare identification. Rawsource and footprint preserved.
+Panera is in StudentCenter251382259 at126CollegeAve, not a new detached footprint.
+https://www.panerabread.com/content/panerabread_com/en-us/cafe/locations/nj/new-brunswick/126-college-ave
+https://sca.rutgers.edu/student-centers/places-eat
+NJ Film Commission wide street image shows southern Panera wing and open red
+transit shelter867545722. Capturedate unknown; studied privately only:
+https://nj.reel-scout.com/up_images/1/5289671.jpg
+https://rs.locationshub.com/Home/LocationDetail?rsLocationId=097-10197423
+Photos/plans/logos not bundled. All model details and lettering independently
+authored; sourcebrandnames identify unofficial campus scenery only. See project
+BROWER_NOTES.md,COVERED_WALKWAYS_NOTES.md,CILRU_NOTES.md,PANERA_NOTES.md,
+STREET_SHELTER_NOTES.md and STUDENT_CENTER_FRONTAGE_AUDIT.md for limits.
+
+
+v0.22 entrance levels and prepared terrain source
+Gym raised landing/stair and Student Center-side ramp arrangement studied from
+EDA Contractors exterior photographs and Rutgers' historical facility assessment.
+https://www.edacontractors.com/projects/rutgers-university-college-avenue-gym
+https://ipo.rutgers.edu/intranet/iwms/fca/fcareports-collegeavegym
+Original modeled geometry only, no photo pixels bundled. Rise, stair count,
+widths and approach paving are estimates. Panera's exact threshold is unresolved.
+Most campus terrain remains flat; this is not surveyed accessibility routing.
+USGS 3DEP 1 m bare-earth terrain crop preserved in repository sources/terrain:
+https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/NJ_NE6County_B23/TIFF/USGS_1M_18_x54y449_NJ_NE6County_B23.tif
+Public domain; project acquisition April 2023–April 2025, publication September
+2026. Unmodified source pixels cropped with metadata/checksums. This terrain is
+NOT applied to the playable world yet. No USGS endorsement is implied.
+Bike is a simplified faster exploration mode with original handlebar artwork.
+
+
+v0.23 integrated terrain and source-mapped steps
+USGS 3DEP public-domain bare-earth data, product NJ_NE6County_B23 / 18_x54y449.
+https://www.sciencebase.gov/catalog/item/6aac9d9b1ba49b6a17badf50
+Source project acquisition April 13, 2023–April 9, 2025; published September 17,
+2026; retrieved December 1, 2026. Campus-specific flight date is unverified.
+Original 1 m campus crop and separate native 4 m surrounding overview retained
+with metadata/hashes. Runtime grids approximately 2 m / 8 m, NAVD88 metres
+relative to the existing 19.091 m datum. Grids are resampled; building foundations
+are leveled and blended. These modifications are authored, not USGS endorsement.
+Five outdoor OSM stairway centerlines retain ODbL attribution; 77 tread counts,
+widths and heights are inferred from terrain, not measured construction details.
+Gym stair/ramp dimensions remain interpreted. Exact Panera steps unresolved.
+Earlier statements that the DEM is not applied are superseded by this version.
+
+
+v0.24 first stretch — Academic / Honors / Seminary
+Academic paired stairs follow OSM footways844107412/844107413, which lack steps
+tags. Honors stairs follow688541176. Intermediate tread levels/counts, widths,
+retaining edges, planted bands and furniture are authored, informed by DEM grades
+and architect imagery, not surveyed construction. Academic/Honors now preserve
+natural footprint slopes and expose lower storeys instead of leveling hillsides.
+Elkus Manfredi Academic project and passage photo (capture date unknown):
+https://www.elkus-manfredi.com/project/rutgers-academic-building/
+https://www.elkus-manfredi.com/wp-content/uploads/2018/04/RTGRAB_04small1_150dpi_WestWingAndPassage_10262-27BF.jpg
+Honors lower Seminary Place level documented in official April18,2025 program:
+https://honorscollege.rutgers.edu/sites/default/files/pdf/ruhc-academic-showcase-program-apr18-2025.pdf
+Seminary official campus and east-courtyard image (capture date unknown):
+https://nbts.edu/about-us/our-campus/
+https://nbts.edu/wp-content/uploads/2015/03/NBTS-Ext_east_1024x362.jpg
+Honors tower photo verifies two adjacent clock faces; upload date not capture date:
+https://www.elkus-manfredi.com/wp-content/uploads/2025/12/03_LARGE_RTGRHC_e15_ClockTower_NW_np_07-RB-scaled.jpg
+References inspected December1,2026. No photographs bundled as game assets.
+Facade dimensions remain estimated; original text plaques aid orientation and
+are not verified sign replicas. Sage Library remains simplified context.
+
+
+Expanded-reference section 1 implementation — December 1, 2026
+38 distinct exterior/detail/context photographs and 1 separately labeled historical
+Sage reference were inspected; see sources/reference-audit/section-01.json in the
+local project and the external reference board. No photo pixels bundled in game.
+Primary source pages:
+https://www.elkus-manfredi.com/project/rutgers-academic-building/
+https://www.islandfacades.com/portfolio/rutgers-honors-college
+https://nbts.edu/take-a-virtual-tour-of-our-new-campus/
+https://www.devco.org/project/new-brunswick-theological-seminary
+Academic upper/lower volume partitions, Honors entrance/terrace projections,
+Seminary roof well/slopes/panels, and Sage front/roof treatment are authored
+interpretations. Source ground outlines remain unchanged. Honors projection
+collision is added explicitly. Two visible tower clocks do not establish total count.
+Seminary ascent follows mapped footway372376850; steps/landings are inferred from
+photos and broad DEM endpoints, not OSM steps tags. Sage stairs follow the final
+approach of442708200, shortened at the facade; 1.55m entry rise above building datum
+is estimated. Academic cross-landings, retaining caps, and courtyard tree placement
+are interpreted. Rear details and most capture dates remain unknown.
+
+
+Section 2 exterior-reference update (reviewed December 1, 2026)
+Rutgers facility assessments: ipo.rutgers.edu/intranet/iwms/fca/fcareports-vandyckhall,
+fcareports-milledolerhall, fcareports-fordhall. Direct facade evidence is historical:
+Van Dyck/Milledoler exterior logs September 2013; Ford July 2014.
+Graduate School of Education official photographs: gse.rutgers.edu, including
+its public 2022 FAQ exterior and building media; capture dates unverified.
+See sources/reference-audit/section-02.json for individual pages, dates and limits.
+No source photograph is bundled as a runtime model texture or game asset.
+Source visibility does not grant redistribution rights. Models are original,
+photo-informed interpretations on retained OSM footprints; local grade smoothing
+and approach dimensions are authored estimates, not new surveyed elevations.
+
+
+Section 3 exterior-reference update (reviewed December 1, 2026)
+45 inspected views, 15 each for Murray/Zimmerli/Scott, plus floor/map/survey context.
+Individual URLs, rights, capture dates and limits: sources/reference-audit/section-03.json.
+Rutgers FCA sources: https://ipo.rutgers.edu/intranet/iwms/fca/fcareports-murrayhall
+https://ipo.rutgers.edu/intranet/iwms/fca/fcareports-voorheeshall
+https://ipo.rutgers.edu/intranet/iwms/fca/fcareports-scotthall
+Murray main front July12,2022; FCA September23,2013. Zimmerli terrace August29,2024;
+school entrance March26,2019; FCA October14,2013. Scott exterior references2010/2013.
+https://zimmerli.rutgers.edu/news/class-1965-honors-zimmerli-gift-outdoor-sculpture
+confirms2023 terrace renovation; https://zimmerli.rutgers.edu/visit/accessibility
+confirms the left ramp/landings, not modeled measurements. Scott retains Rutgers
+GIS source outline and historical2014 USGS roof measurements. Authored wall, roof,
+stair, furniture and local-grade details are estimates. No source photo pixels
+are runtime game assets. Private comparison board images retain source ownership.
+Murray roof funding/planned Lot16 work are not proof of physical completion.
+
+
+Section 4 exterior-reference update
+30 inspected views,15 each for Old Queens/Kirkpatrick, plus official map context.
+Full per-image URLs, dates and rights: sources/reference-audit/section-04.json.
+https://ipo.rutgers.edu/node/1390
+https://ipo.rutgers.edu/node/1388
+https://ipo.rutgers.edu/preservation/queens-campus/old-queens
+https://ipo.rutgers.edu/preservation/queens-campus/kirkpatrick-chapel
+Old Queens2026 full exteriors and2024/2023/2020 official views; chapel2022 full
+exterior and partial November2025 wedding exterior. Many side/access details
+remain September2013 FCA evidence. Report publication is not image capture date.
+https://nj.gov/treasury/omb/publications/18capital/pdf/Section4B.pdf
+lists Old Queens Hardscape project373 as completed;2013 paving is historical.
+Source photos are for private visual comparison; no source photo pixels become
+runtime textures. Original modeled forms on retained OSM footprints, approximate
+stair/ramp dimensions and localized landscape grades do not constitute a survey.
+Zimmerli terrace guard continuation is source-informed with interpreted extent.
+
+SECTION 5 — GATEWAY / BARNES & NOBLE / STATION (reviewed December 2, 2026)
+Exact OSM source features are in gateway-context.json, extracted from the preserved
+December 1 expanded extract; per-feature original timestamps/versions retained.
+ODbL applies. No new map-position survey or compression was performed.
+11 bookstore/Gateway and6 station/context photographs were visually inspected.
+Architecture is original geometry; photographs remain private reference material,
+not game textures. References and capture-date caveats:
+sources/reference-audit/section-05.json and the private Section5 review board.
+Current store address: https://rutgers.bncollege.com/customer-service
+Gateway developer: https://www.devco.org/project/gateway-transit-village
+Building construction reference:
+https://www.epicbuilds.com/portfolio/new-brunswick-gateway-transit-village/
+Station modernization record:
+https://www.middlesexcountynj.gov/discover-our-community/new-brunswick-train-station
+https://pub.njleg.state.nj.us/publications/budget/governors-budget/2027/njt_response_2027.pdf
+Station shell references include May29,2026 photographs; phased plans are not
+modeled as completed work. Storefront signs and clock are original approximations,
+not licensed official brand graphics; this remains an unofficial alumni project.
+Tower height77m, internal massing, facade dimensions, deck widths/grades and station
+vertical levels are estimates. Station is restricted exterior context only.
+
+SECTION 6 — Winants / Somerset / College Avenue connection (2026-12-02)
+Location authority designated by user:
+https://storage.googleapis.com/rutgers-campus-map-assets-prod/rutgers-pdf-maps/Rutgers-University-New-Brunswick-College-Avenue.pdf
+Inspected Fall2026 edition. Locations/relationships govern over supporting OSM
+interpretation; labels are not building centroids and PDF is not elevation data.
+Detailed research: sources/reference-audit/section-06.json (repository).
+55 distinct inspected reference images, including3 quarantined identity conflicts;
+no reference image pixels distributed in game assets. Current2026 fronts combined
+with historical2013/2014 roof/entry views, with dates retained individually.
+Rutgers IPO preservation galleries/FCA, Wikimedia Commons and parish sources.
+Architecture, heights, stairs, gate position and landscaping are authored estimates.
+Johnston annex and conflicting historical RutgersGlobal assignment unresolved.
+
+SECTION6 OUTDOOR POCKETS (2026-12-02)
+Existing Section6 multi-angle references revisited: May2026 Johnston front,
+May2024 Winants front,2013 Bildner front/entry. Mature canopy/foundation planting
+informs original composition. Tree species/trunks, beds, rack/bench/bin placement
+and parked bicycle occupancy are authored interpretations, not a Rutgers inventory.
+No photos or third-party model assets used; original procedural geometry and
+existing original plant library. OfficialPDF remains location authority.
+
+
+SECTION 7 — GEOLOGY / VAN NEST / SCHANCK (reviewed December 2, 2026)
+Official Rutgers College Avenue PDF Fall2026 is the location/adjacency authority.
+35 distinct exterior/detail/context references inspected; independent second review:
+Geology13 (including May29,2026 and 2013 FCA), VanNest11 (2013 FCA plus undated
+newer official galleries), Schanck11 (EXIF May22,2024 and February8,2021, plus
+historical views). Upload dates are not capture dates. Records/source links/rights:
+sources/reference-audit/section-07.json in the local project. Reference photos
+are not included in runtime. All new modeled geometry is original interpretation.
+Source outlines retained. Exact thresholds, ramps, roof geometry and local grades
+are estimated; map accuracy does not establish measured elevation accuracy.
+
+
+SECTION 8 — NEW JERSEY / VOORHEES / HAMILTON (December 2, 2026)
+Official Rutgers College Avenue PDF, Fall 2026: location/adjacency authority.
+https://storage.googleapis.com/rutgers-campus-map-assets-prod/rutgers-pdf-maps/Rutgers-University-New-Brunswick-College-Avenue.pdf
+35 reference records / 34 unique images (SHA-256; one gate image shared).
+Full dates, rights, source URLs: sources/reference-audit/section-08.json in project.
+New Jersey: Rutgers restoration image published March 2021, capture unknown;
+complete dated facade views 2013–2014; partial gate context captured November 2021.
+Voorhees: thirteen FCA photographs October 14, 2013; 2023 booklet front image
+has unverified capture date. Gate EXIF dates retained; upload date is not capture.
+Independent root and Hamilton reference reviews passed. Source building/way XY
+retained. Original procedural geometry; no reference photographs in runtime.
+New Jersey portal levels differ; Voorhees historic stone/pale roofs and modern
+brick library/hip roof are interpreted separately. Local Hamilton approaches
+preserve accepted Zimmerli terrace/guards. Elevations, dimensions and rear wing
+precision remain estimates; separate Voorhees side-ramp placement is deferred.
+No public deployment or general photo-reuse permission is implied.
+
+
+SECTION 9 — BISHOP HOUSE / HURTADO (December 2, 2026)
+Fall 2026 Rutgers College Avenue PDF remains location/adjacency authority.
+30 unique inspected images, 15 per building; independent root/Hamilton review.
+Local comparison board: ../college-avenue-section-09-review.html outside runtime.
+Bishop: Rutgers FCA September 2013, Commons 2011/2018, official Rutgers image
+published/copyrighted2026 with unverified capture date. Hurtado:13 FCA images
+September26,2013, Commons April2013, Lilah Burke/InsideHigherEd entrance image
+published2020, capture unknown. Dates/credits/rights retained in reference records.
+Source XY unchanged; original geometry/materials, no reference photos in game.
+Open Bishop porches and Hurtado covered driveway are distinct from solid walls.
+Local stairs/roof heights/grades are estimated, not measured or as-built claims.
+Bishop side-ramp/rear-step placement and historical Hurtado screen deferred.
+No public deployment or general photo-reuse permission implied.
+
+
+Yard transit shelter correction (December 2, 2026): OSM867545723 exact roof XY;
+original open canopy geometry interpreted from Rutgers Senate Address Sept21,2018
+(page28) and2024 Big10 Grounds Conference guide (page4). Capture dates unknown.
+https://ucmweb.rutgers.edu/robertbarchi/sites/president/files/Senate%20Address%202018%20Presentation.pdf
+https://ipo.rutgers.edu/big10-grounds-conference
+https://www.rutgers.edu/experience/campus-landmarks
+Source photos research-only, not distributed textures. Heights, paving and
+support dimensions are estimates. Avenue banner positions follow rendered
+sidewalks but are authored, not a surveyed inventory. Gateway clock composition
+is original geometry/type informed by user-supplied photograph; hands static.
+
+Yard whole-place review (December 3, 2026): original models retain OSM apartment
+436905035, pavilion436905266 and lawn575566968 XY. Rutgers Fall2026 CollegeAve
+map remains the layout authority. Elkus Manfredi, Island Facades, DEVCO, Rutgers
+project imagery, Unilock and McCann Systems inform facade/paving/screen details.
+https://www.elkus-manfredi.com/project/rutgers-university-sojourner-truth-apartments/
+https://ipo.rutgers.edu/university-facilities/project-services/the-yard
+https://commercial.unilock.com/projects/academic-healthcare/the-yard-rutgers-university/
+https://mccannsystems.com/projects/rutgers-the-yard-new-brunswick-new-jersey/
+Current retailer cards/individual tenant pages checked December3,2026:
+https://theyardru.com/food
+Image capture dates vary (mostly unknown; some Rutgers2017/2019 evidence).
+Research photographs are not bundled as assets. Metre heights, window/bay widths,
+localized grades/steps and furnishing placements are interpretations, not surveys.
+Full reference audits: sources/reference-audit/yard-full-*.json; YARD_REVIEW.md.
+
+
+Section 10 Gym / Alexander Library (December 3, 2026): original exterior geometry;
+source OSM footprints 251381434 and 251381216 retained. Official Fall2026 Rutgers
+map controls spatial relationships. 14 Gym and15 Library photographs inspected;
+Library historical floor plans and independent aerial/map reconciliation guide
+roof/entrance relationships. Source image capture dates mostly unknown; FCA
+photos historical2013, plans2014. Reference images are not game assets.
+https://www.edacontractors.com/projects/rutgers-university-college-avenue-gym
+https://scarletknights.com/documents/download/2025/9/4/CAGEAP.pdf
+https://ipo.rutgers.edu/intranet/iwms/fca/fcareports-collegeavegym
+https://ipo.rutgers.edu/intranet/iwms/fca/fcareports-alexanderlibrary
+https://www.libraries.rutgers.edu/new-brunswick/visit-study/locations/alexander-library
+https://www.libraries.rutgers.edu/news/celebrating-50th-anniversary-alexander-library-renaming
+https://www.epicbuilds.com/portfolio/rutgers-university-archibald-s-alexander-library/
+Historic2004 aerial was viewed only; no copy included in game or reference board.
+Library colonnade and recessed doorway orientation corrected; low reading wings,
+taller stacks and curved addition remain distinct. Gym scroll portals, blind
+arches, belfry and roof skirts interpreted. All metre heights, local slopes,
+stair dimensions and unseen details remain estimates, not as-built certification.
+Full records: sources/reference-audit/section-10-*.json.
+
+
+Section 11 Brower rear / connections (December 3, 2026): original exterior
+geometry on preserved source way251381326 / relation19181000. Reference gate:
+15 distinct photos (14 FCA exterior/roof/access images dated October21,2013,
+one plaza image published2019 with unknown capture date), three February3,2015
+plans, official Fall2026 campus map and independent orientation reconciliation.
+https://ipo.rutgers.edu/intranet/iwms/fca/fcareports-browercommons
+https://zoningthegardenstate.wordpress.com/2019/10/08/rutgers-can-often-feel-like-a-prison/
+https://construction.rutgers.edu/brower-commons-demo
+https://free-expression.rutgers.edu/faq
+Historical shell study, not an operating dining hall or current as-built survey.
+Current remediation/construction does not establish demolition completion.
+Main rear roof line, separate lower field-side/service pieces and long roofhouse
+are interpreted from photos/plans; heights, grade adjustments and small paving
+limits remain estimates. Exact sunken stair/ramp attachment is unresolved and
+not invented. Lots23/24, service lane and source footprint are retained. Photos
+and plans remain research-only; no source image pixels are game assets.
+Full records: sources/reference-audit/section-11-*.json.
+
+Brower east terrace follow-up: user-supplied reference photo, received Dec 3,
+2026; photographer/capture date unknown. Used for visual interpretation of
+raised terrace and split stair only. Not bundled or used as an in-game texture.
+Exact dimensions/counts estimated; temporary construction fence not modeled.
+
+Launch interaction reference (not reused assets/code): Stanford Simulator live
+Settings > Controls, inspected Dec 3, 2026, https://stanfordsimulator.com/ .
+Original player/bike geometry authored for this project.
+Loading facts paraphrased from Rutgers, Great Places to Visit at Rutgers,
+published Sept 3, 2025: https://www.rutgers.edu/news/great-places-visit-rutgers .
+
+
+Bishop residential launch pass (Dec3,2026): original exterior geometry on retained
+OSM outlines forHegeman,Wessels,Leupp,Pell,Brett,Tinsley,Demarest and connecting
+arcade.13distinct exterior references plus officialQuadplan; additional historic
+FCAimages clarify volumes. Current map controls layout; dimensions, courtyard
+planting/furniture and grading are interpretations. SeeBISHOP_RESIDENTIAL_NOTES.md
+and sources/reference-audit/bishop-residential-launch.json for fullrecord.
+https://ruoncampus.rutgers.edu/sites/default/files/2022-03/first-floor-bishop-quad.pdf
+Photographic source URLs are listed individually in the JSON audit.
+Research photos/plans are not bundled as game assets.
+
+Rutgers Hillel launch pass (Dec3,2026): current70CollegeAvenue identity confirmed
+by officialcontactsite. Four distinct exterior/detail photographs inspected;
+10–15view target notmet, hidden rear details remain conservative estimates.
+https://rutgershillel.org/contact/
+https://rutgershillel.org/about/
+https://michaelgraves.com/project/rutgers-hillel-jewish-student-center/
+Exactheight,stairdimensions,trellisdepth andfaçadedetails are interpreted.
+SeeHILLEL_NOTES.md and sources/reference-audit/hillel-launch.json. Sourcephotos
+remain research-only; all building/player/student geometry is original code.

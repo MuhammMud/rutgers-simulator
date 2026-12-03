@@ -1,0 +1,45 @@
+{
+  "source": "OpenStreetMap API 0.6 map + complete Raritan relation",
+  "downloaded": "2026-12-01",
+  "bounds": [
+    -74.465,
+    40.487,
+    -74.434,
+    40.514
+  ],
+  "coordinateSystem": {
+    "origin": {
+      "lat": 40.4997,
+      "lon": -74.4477
+    },
+    "units": "metres",
+    "x": "east",
+    "z": "south",
+    "compression": false
+  },
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "license": "ODbL 1.0",
+  "urls": [
+    "https://api.openstreetmap.org/api/0.6/map?bbox=-74.465,40.487,-74.434,40.514",
+    "https://api.openstreetmap.org/api/0.6/relation/6428945/full"
+  ],
+  "sourceFiles": [
+    {
+      "file": "sources/surroundings/osm-surroundings.xml",
+      "bytes": 19183645,
+      "sha256": "09009738acc8b69a8dac0e88683f584aebc81359c221640bc826da7d594196f2"
+    },
+    {
+      "file": "sources/surroundings/raritan-relation.xml",
+      "bytes": 661619,
+      "sha256": "ba598757481a965be9dbdeab65925f70e0059b83d4161afd392bf2045de20671"
+    }
+  ],
+  "limitations": [
+    "Only tagged heights/levels are source values; missing elevations, facades, roof finish and all tree models/planting remain interpretations.",
+    "This data expands non-playable visual surroundings; it does not add a new campus or measured terrain.",
+    "Raritan outer and island rings are assembled from complete source members and clipped at the distant rectangular envelope.",
+    "General building multipolygon relations are not reconstructed; simple tagged building ways only.",
+    "Overpass mirrors failed; the final preserved data came from the official OpenStreetMap API."
+  ]
+}

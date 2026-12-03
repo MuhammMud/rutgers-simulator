@@ -1,0 +1,15 @@
+{
+  "url": "https://services7.arcgis.com/tw1Lbqbml2quI9YZ/ArcGIS/rest/services/Rutgers_University_Buildings/FeatureServer/61/query?f=json&where=1%3D1&geometry=-74.4565%2C40.4945%2C-74.4428%2C40.5073&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=%2A&outSR=4326&returnGeometry=true&resultRecordCount=1000",
+  "downloaded": "2026-12-01",
+  "bounds": [
+    -74.4565,
+    40.4945,
+    -74.4428,
+    40.5073
+  ],
+  "featureCount": 112,
+  "sizeBytes": 150221,
+  "sha256": "7c5acc5ab77131da80e48d23d244f5b303b587f820b31d459155c0ee2bf4f2f7",
+  "reuseMetadata": "sources/rutgers-gis-metadata.json",
+  "purpose": "Identity and coverage cross-check. No automatic OSM footprint replacement."
+}

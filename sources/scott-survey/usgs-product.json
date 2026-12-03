@@ -1,0 +1,34 @@
+{
+  "title": "USGS Lidar Point Cloud NJ_NE6County_B23 H8D16",
+  "moreInfo": "Lidar (Light detection and ranging) discrete-return point cloud data are available in the American Society for Photogrammetry and Remote Sensing (ASPRS) LAS format. The LAS format is a standardized binary format for storing 3-dimensional point cloud data and point attributes along with header information and variable length records specific to the data. Millions of data points are stored as a 3-dimensional data cloud as a series of x (longitude), y (latitude) and z (elevation) points. A few older projects in this collection are in ASCII format. Please refer to http://www.asprs.org/Committee-General/LASer-LAS-File-Format-Exchange-Activities.html for additional information. This data set is a LAZ (compressed LAS) format file containing [...]",
+  "sourceId": "6aab3bff1ba49b8ae256f0a3",
+  "sourceName": "ScienceBase",
+  "sourceOriginId": null,
+  "sourceOriginName": "gda",
+  "metaUrl": "https://www.sciencebase.gov/catalog/item/6aab3bff1ba49b8ae256f0a3",
+  "vendorMetaUrl": "https://thor-f5.er.usgs.gov/ngtoc/metadata/waf/elevation/lidar_point_cloud/laz/NJ_NE6Co_2_B23/USGS_LPC_NJ_NE6County_B23_H8D16.xml",
+  "publicationDate": "2026-09-15",
+  "lastUpdated": "2026-09-16T19:02:08.444-06:00",
+  "dateCreated": "2026-09-16T19:01:51.708-06:00",
+  "sizeInBytes": 325818033,
+  "extent": "Varies",
+  "format": "LAZ",
+  "downloadURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NJ_NE6County_B23/NJ_NE6Co_2_B23/LAZ/USGS_LPC_NJ_NE6County_B23_H8D16.laz",
+  "downloadURLRaster": null,
+  "previewGraphicURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/LPC/Projects/NJ_NE6County_B23/NJ_NE6Co_2_B23/browse/USGS_LPC_NJ_NE6County_B23_H8D16.jpg",
+  "downloadLazURL": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NJ_NE6County_B23/NJ_NE6Co_2_B23/LAZ/USGS_LPC_NJ_NE6County_B23_H8D16.laz",
+  "urls": {
+    "LAZ": "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/NJ_NE6County_B23/NJ_NE6Co_2_B23/LAZ/USGS_LPC_NJ_NE6County_B23_H8D16.laz"
+  },
+  "datasets": [],
+  "boundingBox": {
+    "minX": -74.4537043916,
+    "maxX": -74.4357124722,
+    "minY": 40.4943603332,
+    "maxY": 40.5080945564
+  },
+  "bestFitIndex": 0.0,
+  "body": "Lidar (Light detection and ranging) discrete-return point cloud data are available in the American Society for Photogrammetry and Remote Sensing (ASPRS) LAS format. The LAS format is a standardized binary format for storing 3-dimensional point cloud data and point attributes along with header information and variable length records specific to the data. Millions of data points are stored as a 3-dimensional data cloud as a series of x (longitude), y (latitude) and z (elevation) points. A few older projects in this collection are in ASCII format. Please refer to http://www.asprs.org/Committee-General/LASer-LAS-File-Format-Exchange-Activities.html for additional information. This data set is a LAZ (compressed LAS) format file containing lidar point cloud data. Compression to an LAZ file was done with the LAStools 'laszip' program and can be unzipped with the same free program (laszip.org).",
+  "processingUrl": "processingUrl",
+  "modificationInfo": "2026-09-16"
+}
