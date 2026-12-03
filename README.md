@@ -4,6 +4,8 @@ An unofficial storybook campus simulator by **Muhammad Mudassir (@MuhammMud)**.
 Walk or bike through College Avenue, starting at Scott Hall, and use the map to
 visit familiar Rutgers landmarks. Made for desktop and laptop browsers.
 
+Play: https://rutgers-simulator.netlify.app/
+
 Repository: https://github.com/MuhammMud/rutgers-simulator
 
 ## Reuse and credit
@@ -53,8 +55,13 @@ turn, A/D sidestep. Page Up/Page Down looks vertically; 0 levels the view.
 
 ## Hosting
 
-This is a Vite static app. For Cloudflare Pages, connect this repository, use
-`npm run build` and output directory `dist`, with Node 22.12+.
+The first release is hosted on Netlify at https://rutgers-simulator.netlify.app/.
+It was published from the checked production build using Netlify Drop; automatic
+GitHub deployments are not connected yet.
+
+This is a Vite static app. To configure a Git-based Netlify deployment, use
+`npm run build`, publish directory `dist`, and Node 22.12+. Alternatively, build
+locally and upload the contents of `dist` to the existing Netlify project.
 The site must be served from the domain root because asset/data URLs begin
 with `/`. A conventional GitHub Pages project subdirectory needs additional
 base-path changes; do not publish `dist` there unchanged.
