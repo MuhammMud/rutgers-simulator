@@ -78,7 +78,8 @@ import {addCityStreets,streetWidth} from './city-streets.js';
 import {addCityBackdrop} from './city-backdrop.js';
 import surroundings from '../public/data/surroundings.json' with {type:'json'};
 import {buildContext} from './context-buildings.js';
-import {addFoliage} from './foliage.js';
+import {addFoliage,createFoliageResources} from './foliage.js';
+import {createDeferredGeometry} from './deferred-geometry.js';
 import {landscapeScott} from './scott.js';
 import {createMaterials} from './materials.js';
 import {isUnderground,isGroundBuilding} from './map-semantics.js';
@@ -149,34 +150,54 @@ PLACES.gate1882={name:'Class of 1882 · Somerset gate',x:76.2,z:212,yaw:-.224,pi
 PLACES.somerset={name:'Somerset · St. Peter’s frontage',x:116.2,z:201.1,yaw:-2.827,pitch:.31,description:'Church tower, pale-columned rectory and the Catholic Center'};
 export async function buildWorld(scene,data,{onProgress=async()=>{}}={}) {
  await onProgress('Laying out College Avenue…','Preparing the map and natural ground levels.',5);
- const polys=[],circles=[],geometries=new Map();
+ const polys=[],circles=[],proceduralJobs=[];
  const initialSceneChildren=new Set(scene.children);
  let terrain,walkSurfaces;
  const supportHeight=(x,z)=>walkSurfaces?walkSurfaces.heightAt(x,z):terrain?.heightAt(x,z)||0;
  const grounding=createGrounding(supportHeight);
  const banners=createCampusBanners(scene,supportHeight);
  const mat=createMaterials();
- // Batch locally so off-screen neighbourhoods can be culled. Material caching
- // stays shared; only static geometry is partitioned into 128 m cells.
- const add=(g,color)=>{g=grounding.geometry(g);g.computeBoundingBox();const b=g.boundingBox,key=color+'|'+Math.floor((b.min.x+b.max.x)/256)+','+Math.floor((b.min.z+b.max.z)/256);if(!geometries.has(key))geometries.set(key,{color,items:[]});geometries.get(key).items.push(g)};
- function box(x,y,z,w,h,d,color,rot=0) {const g=new THREE.BoxGeometry(w,h,d);g.rotateY(rot);g.translate(x,y,z);if(['@paving','@asphalt'].includes(color)){const p=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,p.getX(i),p.getZ(i));}add(g,color);}
+ // Navigation/layout remains global; rendering commands are cheap recipes until
+ // their spatial batch is requested. Keep the foundation frame from registration.
+ const recipes=createDeferredGeometry({scene,materialFor:mat,grounding,cellSize:96,maxCommands:96});
+ const boundsOf=points=>({minX:Math.min(...points.map(p=>p[0])),maxX:Math.max(...points.map(p=>p[0])),minZ:Math.min(...points.map(p=>p[1])),maxZ:Math.max(...points.map(p=>p[1]))});
+ const captureGround=()=>{const frame=grounding.currentFrame(),height=walkSurfaces?walkSurfaces.heightAt:terrain?.heightAt||(()=>0),g=createGrounding(height);return geometry=>g.scoped(frame,()=>g.geometry(geometry));};
+ const add=(g,color)=>{if(!g.attributes.position?.count){g.dispose();return;}g.computeBoundingBox();const b=g.boundingBox,ground=captureGround();recipes.queue({color,bounds:{minX:b.min.x,maxX:b.max.x,minZ:b.min.z,maxZ:b.max.z},create:()=>ground(g)});};
+ function box(x,y,z,w,h,d,color,rot=0) {
+  const ground=captureGround(),ex=Math.abs(Math.cos(rot)*w/2)+Math.abs(Math.sin(rot)*d/2),ez=Math.abs(Math.sin(rot)*w/2)+Math.abs(Math.cos(rot)*d/2);
+  recipes.queue({color,bounds:{minX:x-ex,maxX:x+ex,minZ:z-ez,maxZ:z+ez},create:()=>{
+   const g=new THREE.BoxGeometry(w,h,d);g.rotateY(rot);g.translate(x,y,z);
+   if(['@paving','@asphalt'].includes(color)){const p=g.attributes.position,uv=g.attributes.uv;for(let i=0;i<p.count;i++)uv.setXY(i,p.getX(i),p.getZ(i));}return ground(g);
+  }});
+ }
  function polygon(points,y,h,color) {
-  if(points.length<3)return;
-  const s=new THREE.Shape(points.map(p=>new THREE.Vector2(p[0],-p[1])));
-  const g=h?new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false}):new THREE.ShapeGeometry(s);
-  g.rotateX(-Math.PI/2);g.translate(0,y,0);add(grounding.geometry(g,{surface:y<.35&&h<.4}),color);
+  if(points.length<3)return;const copy=points.map(p=>[...p]),ground=captureGround();
+  recipes.queue({color,bounds:boundsOf(copy),create:()=>{
+   const shape=new THREE.Shape(copy.map(p=>new THREE.Vector2(p[0],-p[1]))),g=h?new THREE.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false}):new THREE.ShapeGeometry(shape);
+   g.rotateX(-Math.PI/2);g.translate(0,y,0);return ground(g);
+  }});
  }
  function strip(points,width,y,color,spacing=2) {
-  // A regular indexed surface follows the terrain directly. Subdividing all
-  // six faces of long, paper-thin road boxes wastes geometry and startup work.
+  const height=walkSurfaces?walkSurfaces.heightAt:terrain.heightAt;
   for(let i=1;i<points.length;i++){
    const [a,b]=[points[i-1],points[i]],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz);if(l<=.01)continue;
-   const length=l+width*.3,g=new THREE.PlaneGeometry(width,length,Math.max(1,Math.ceil(width/spacing)),Math.max(1,Math.ceil(length/spacing)));
-   g.rotateX(-Math.PI/2);g.rotateY(Math.atan2(dx,dz));g.translate((a[0]+b[0])/2,y+.0175,(a[1]+b[1])/2);
-   const p=g.attributes.position,uv=g.attributes.uv;
-   for(let j=0;j<p.count;j++){const x=p.getX(j),z=p.getZ(j);p.setY(j,p.getY(j)+supportHeight(x,z));uv.setXY(j,x,z);}
-   g.computeVertexNormals();g.userData.grounded=true;add(g,color);
+   // Bound each road job as well as its eventual mesh. Long streets must not
+   // force all their terrain samples into the first frame.
+   const pieces=Math.ceil(l/48);
+   for(let j=0;j<pieces;j++){
+    const aa=[a[0]+dx*j/pieces,a[1]+dz*j/pieces],bb=[a[0]+dx*(j+1)/pieces,a[1]+dz*(j+1)/pieces],length=l/pieces+width*.3;
+    recipes.queue({color,bounds:{minX:Math.min(aa[0],bb[0])-width,maxX:Math.max(aa[0],bb[0])+width,minZ:Math.min(aa[1],bb[1])-width,maxZ:Math.max(aa[1],bb[1])+width},create:()=>{
+     const g=new THREE.PlaneGeometry(width,length,Math.max(1,Math.ceil(width/spacing)),Math.max(1,Math.ceil(length/spacing)));g.rotateX(-Math.PI/2);g.rotateY(Math.atan2(dx,dz));g.translate((aa[0]+bb[0])/2,y+.0175,(aa[1]+bb[1])/2);
+     const p=g.attributes.position,uv=g.attributes.uv;for(let k=0;k<p.count;k++){const x=p.getX(k),z=p.getZ(k);p.setY(k,p.getY(k)+height(x,z));uv.setXY(k,x,z);}g.computeVertexNormals();g.userData.grounded=true;return g;
+    }});
+   }
   }
+ }
+ function terrainJobs(bounds,heightAt,{spacing=2,tileSize=48}={}){
+  let count=0;for(let x=bounds.minX;x<bounds.maxX-.01;x+=tileSize)for(let z=bounds.minZ;z<bounds.maxZ-.01;z+=tileSize){
+   const tile={minX:x,maxX:Math.min(x+tileSize,bounds.maxX),minZ:z,maxZ:Math.min(z+tileSize,bounds.maxZ)};
+   recipes.queue({color:'@grass',bounds:tile,create:()=>{let result;createTerrainTiles(tile,heightAt,g=>result=g,{spacing,tileSize});return result;}});count++;
+  }return count;
  }
  // Keep the raw OSM database intact. Scott's reviewed Rutgers footprint feeds
  // rendering, collision and the mini-map through this one effective geometry.
@@ -278,9 +299,9 @@ export async function buildWorld(scene,data,{onProgress=async()=>{}}={}) {
  const inWater=(x,z)=>waterPolys.some(p=>inside(x,z,p)&&!p.holes.some(h=>inside(x,z,h)));
  polys.push(...waterPolys.filter(p=>p.some(([x,z])=>x>BOUNDS.minX&&x<BOUNDS.maxX&&z>BOUNDS.minZ&&z<BOUNDS.maxZ)||[[BOUNDS.minX,BOUNDS.minZ],[BOUNDS.maxX,BOUNDS.maxZ]].some(([x,z])=>inside(x,z,p))));
  // Ground and every overlay sample the same vertical support model.
- const terrainTiles=createTerrainTiles(BOUNDS,yardPlan.terrainMeshHeightAt,add);
+ const terrainTiles=terrainJobs(BOUNDS,yardPlan.terrainMeshHeightAt);
  const contextBounds=terrain.contextBounds||terrain.bounds;
- for(const b of [{minX:contextBounds.minX,maxX:BOUNDS.minX,minZ:contextBounds.minZ,maxZ:contextBounds.maxZ},{minX:BOUNDS.maxX,maxX:contextBounds.maxX,minZ:contextBounds.minZ,maxZ:contextBounds.maxZ},{minX:BOUNDS.minX,maxX:BOUNDS.maxX,minZ:contextBounds.minZ,maxZ:BOUNDS.minZ},{minX:BOUNDS.minX,maxX:BOUNDS.maxX,minZ:BOUNDS.maxZ,maxZ:contextBounds.maxZ}])if(b.maxX>b.minX&&b.maxZ>b.minZ)createTerrainTiles(b,terrain.heightAt,add,{spacing:12,tileSize:256});
+ for(const b of [{minX:contextBounds.minX,maxX:BOUNDS.minX,minZ:contextBounds.minZ,maxZ:contextBounds.maxZ},{minX:BOUNDS.maxX,maxX:contextBounds.maxX,minZ:contextBounds.minZ,maxZ:contextBounds.maxZ},{minX:BOUNDS.minX,maxX:BOUNDS.maxX,minZ:contextBounds.minZ,maxZ:BOUNDS.minZ},{minX:BOUNDS.minX,maxX:BOUNDS.maxX,minZ:BOUNDS.maxZ,maxZ:contextBounds.maxZ}])if(b.maxX>b.minX&&b.maxZ>b.minZ)terrainJobs(b,terrain.heightAt,{spacing:12,tileSize:96});
  for(const e of ways) {
   if(e.tags.leisure==='park'||e.tags.landuse==='grass')polygon(e.points,-.01,0,'@grass');
   // Closed source pedestrian plazas are surfaces, not just perimeter paths.
@@ -386,7 +407,17 @@ export async function buildWorld(scene,data,{onProgress=async()=>{}}={}) {
  for(const t of pocketPlan.trees){if(treeData.some(other=>Math.hypot(t.x-other.x,t.z-other.z)<2.8))continue;treeData.push(t);circles.push({x:t.x,z:t.z,r:.38,kind:'section6-tree'});}
  for(const tree of treeData)tree.pilot=!inScottStudy(tree.x,tree.z);
  await onProgress('Planting the campus…','Preparing the tree canopies along the avenues and lawns.',50);
- addFoliage(scene,treeData,mat,add,supportHeight);
+ const foliageResources=createFoliageResources(),treeCells=new Map();
+ for(const t of treeData){const key=Math.floor(t.x/48)+','+Math.floor(t.z/48);if(!treeCells.has(key))treeCells.set(key,[]);treeCells.get(key).push(t);}
+ for(const trees of treeCells.values())for(let i=0;i<trees.length;i+=4){
+  const chunk=trees.slice(i,i+4),bounds=boundsOf(chunk.flatMap(t=>[[t.x-t.r*2,t.z-t.r*2],[t.x+t.r*2,t.z+t.r*2]]));
+  proceduralJobs.push({bounds,create:()=>{
+   const group=new THREE.Group(),branches=[];
+   addFoliage(group,chunk,mat,g=>branches.push(g),supportHeight,foliageResources);
+   if(branches.length){const source=branches.map(g=>g.index?g.toNonIndexed():g),merged=mergeGeometries(source);if(!merged)throw new Error('Tree branches could not be prepared');const bark=new THREE.Mesh(merged,mat('@bark'));bark.castShadow=bark.receiveShadow=true;group.add(bark);source.forEach(g=>g.dispose());branches.forEach(g=>g.dispose());}
+   return group;
+  }});
+ }
  const walkPlan=planMallWalk({landscape,paths,buildings,exclude:(x,z)=>yardPlan.exclude(x,z,1)||yardShelterPlan?.exclude(x,z,1)||pocketPlan.exclude(x,z)||bishopApproaches.exclude(x,z,1)||hamiltonApproaches.exclude(x,z,1)||johnstonApproach.exclude(x,z,1)||westFrontage.exclude(x,z,1)||winantsApproach.exclude(x,z,1)||somersetPlan.exclude(x,z,1)||gatewayApproach.exclude(x,z,1)||stationPlan.exclude(x,z,2)||queensApproaches.exclude(x,z,1)||inScottStudy(x,z)||academicTerraces.exclude(x,z,1)||zimmerliTerrace.exclude(x,z,1.5)||scottApproaches.exclude(x,z,1)||mallApproaches.exclude(x,z,1),include:(x,z)=>x>BOUNDS.minX&&x<BOUNDS.maxX&&z>BOUNDS.minZ&&z<BOUNDS.maxZ});
  addCollegeFurniture({...landscape,benches:landscape.benches.filter(b=>!walkPlan.benches.includes(b))},{box,circles,banner:banners.banner,lampModel:p=>addCampusLamp({box,add},p)});
  // Paving skins drape; each rigid furniture assembly shares one local datum.
@@ -435,25 +466,14 @@ export async function buildWorld(scene,data,{onProgress=async()=>{}}={}) {
  // Direct scene foliage/grass/garden meshes are grounded before the already-
  // grounded material batches and dynamic students are added.
  await onProgress('Preparing the scene…','Grounding the landscape and combining surfaces.',72);
- for(const child of scene.children)if(!initialSceneChildren.has(child))grounding.object(child);
- // Keep the lightweight world/navigation model global. Detailed scenery is
- // attached only around the player; distant material batches merge on demand.
- const streaming=createWorldStreaming(scene,{radius:480,retireRadius:600,budgetMs:4});
- for(const child of [...scene.children])if(!initialSceneChildren.has(child))streaming.addObject(child);
- for(const {color,items:gs} of geometries.values()){
-  const bounds={minX:Infinity,maxX:-Infinity,minZ:Infinity,maxZ:-Infinity};
-  for(const g of gs){const b=g.boundingBox;bounds.minX=Math.min(bounds.minX,b.min.x);bounds.maxX=Math.max(bounds.maxX,b.max.x);bounds.minZ=Math.min(bounds.minZ,b.min.z);bounds.maxZ=Math.max(bounds.maxZ,b.max.z);}
-  streaming.add({bounds,disposeGeometry:true,create:()=>{
-   const nonIndexed=gs.map(g=>g.index?g.toNonIndexed():g),merged=mergeGeometries(nonIndexed);
-   if(!merged)throw new Error('A campus surface could not be prepared.');
-   const mesh=new THREE.Mesh(merged,mat(color));
-   mesh.castShadow=!color.startsWith('@mallWalk')&&!['@grass','@paving','@yardPaving','@yardBoardwalk','@asphalt','@scottConcrete','@scottConcreteWarm','@scottMulch'].includes(color);
-   mesh.receiveShadow=true;
-   nonIndexed.forEach((g,i)=>{if(g!==gs[i])g.dispose();});gs.forEach(g=>g.dispose());gs.length=0;
-   return mesh;
-  }});
+ const streaming=createWorldStreaming(scene,{radius:125,forwardRadius:250,retireRadius:360,budgetMs:3});
+ // Direct decorative objects also wait for their area before grounding/upload.
+ for(const child of [...scene.children])if(!initialSceneChildren.has(child)){
+  child.updateWorldMatrix(true,true);const b=new THREE.Box3().setFromObject(child);child.removeFromParent();
+  streaming.add({bounds:{minX:b.min.x,maxX:b.max.x,minZ:b.min.z,maxZ:b.max.z},create:()=>{grounding.object(child);return child;}});
  }
+ recipes.install(streaming);for(const job of proceduralJobs)streaming.add(job);
  await onProgress('Bringing College Avenue to life…','Preparing the students and nearby scenery.',74);
  const students=createCampusStudents(scene,{ways,roads,canTraverse:walkSurfaces.canTraverse,heightAt:walkSurfaces.heightAt,polys,circles:[...circles,...gardenPlan.plants.map(p=>({x:p.x,z:p.z,r:p.radius}))],paths,studentCenter:{ways,roads,circles:[...circles,...plantedObstacles,...legacyPlantObstacles,...studentCenterPlan.plants.map(p=>({x:p.x,z:p.z,r:p.radius}))]},libraryWalk:{ways,roads,gatheringAnchors:libraryPlan.gatheringAnchors,circles:[...circles,...plantedObstacles,...legacyPlantObstacles,...studentCenterPlan.plants.map(p=>({x:p.x,z:p.z,r:p.radius})),...libraryPlan.plants.map(p=>({x:p.x,z:p.z,r:p.radius}))]}});
- return {streaming,residentialApproachStats,hillelApproachStats,yardStats,pocketStats:{...pocketStats,trees:pocketPlan.trees.length,furniture:pocketPlan.furniture.length,attribution:pocketPlan.attribution},terrainStats:{...terrain.stats,terrainTiles,sourceSteps:sourceStepStats,academicTerraces:academicTerraceStats},heightAt:walkSurfaces.heightAt,canTraverse:walkSurfaces.canTraverse,isSafeGround:(x,z)=>walkSurfaces.isSafeGround(x,z)&&(!stationPlan.exclude(x,z)||stationPlan.nearRoad(x,z)),gymApproachStats,section10ApproachStats,browerApproachStats,forecourtStats,coveredStats,lot30Stats,lot35Stats,streetStats,districtStats,studentCenterStats,libraryWalkStats,backdropStats,polys,waterPolys,circles,buildings,roads,paths,treeData,ways,students,prepareReflections,bannerRecords,lifeStats,pilotStats:{...gardenStats,...walkStats,trees:treeData.filter(t=>t.pilot).length},landscapeStats:landscape.attribution,landscapeCounts:{trees:treeData.length,beds:renderedLandscape.beds.length,shrubs:renderedLandscape.shrubs.length,perennials:renderedLandscape.perennials.length}};
+ return {streaming,construction:recipes.diagnostics,residentialApproachStats,hillelApproachStats,yardStats,pocketStats:{...pocketStats,trees:pocketPlan.trees.length,furniture:pocketPlan.furniture.length,attribution:pocketPlan.attribution},terrainStats:{...terrain.stats,terrainTiles,sourceSteps:sourceStepStats,academicTerraces:academicTerraceStats},heightAt:walkSurfaces.heightAt,canTraverse:walkSurfaces.canTraverse,isSafeGround:(x,z)=>walkSurfaces.isSafeGround(x,z)&&(!stationPlan.exclude(x,z)||stationPlan.nearRoad(x,z)),gymApproachStats,section10ApproachStats,browerApproachStats,forecourtStats,coveredStats,lot30Stats,lot35Stats,streetStats,districtStats,studentCenterStats,libraryWalkStats,backdropStats,polys,waterPolys,circles,buildings,roads,paths,treeData,ways,students,prepareReflections,bannerRecords,lifeStats,pilotStats:{...gardenStats,...walkStats,trees:treeData.filter(t=>t.pilot).length},landscapeStats:landscape.attribution,landscapeCounts:{trees:treeData.length,beds:renderedLandscape.beds.length,shrubs:renderedLandscape.shrubs.length,perennials:renderedLandscape.perennials.length}};
 }

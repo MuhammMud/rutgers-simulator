@@ -167,7 +167,14 @@ function pilotCrownGeometry(){
  const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geometry.setIndex(indices);geometry.computeVertexNormals();return geometry;
 }
 
-export function addFoliage(scene,trees,mat,add,heightAt=()=>0){
+// One cache per world: chunking must not repaint the same leaf atlases or
+// rebuild the sculpted crown geometry for each spatial cell. The world owns
+// these resources; streamed chunks must not individually dispose them.
+export function createFoliageResources(){
+ return {leafGeometry:null,crownGeometry:null,textures:new Map(),leafMaterials:new Map(),crownMaterials:new Map()};
+}
+
+export function addFoliage(scene,trees,mat,add,heightAt=()=>0,resources=createFoliageResources()){
  const palettes=['#a1b17c','#b9b580','#bca06d','#99ae7d'],pilotPalettes=['#a7bd85','#b8c388','#c4ac77','#9ebd8c'],dummy=new THREE.Object3D(),tint=new THREE.Color();
  const groups=Array.from({length:8},()=>[]),crowns=Array.from({length:4},()=>[]);
  for(const t of trees){
@@ -179,21 +186,23 @@ export function addFoliage(scene,trees,mat,add,heightAt=()=>0){
   groups[col+(plan.pilot?4:0)].push(...plan.leaves.map(leaf=>({...leaf,position:[leaf.position[0],leaf.position[1]+groundHeight,leaf.position[2]]})));
   if(plan.pilot)crowns[col].push(...plan.crowns.map(c=>({...c,center:[c.center[0],c.center[1]+groundHeight,c.center[2]]})));
  }
- const geometry=new THREE.PlaneGeometry(1,1),textures=new Map();
+ const geometry=resources.leafGeometry??=new THREE.PlaneGeometry(1,1),textures=resources.textures;
  for(let group=0;group<8;group++){
   if(!groups[group].length)continue;
   const pilot=group>=4,col=group%4,kind=col%3,key=kind+(pilot?3:0);
   if(!textures.has(key))textures.set(key,leafSprayTexture(kind,pilot));
-  const material=new THREE.MeshStandardMaterial({map:textures.get(key),color:(pilot?pilotPalettes:palettes)[col],alphaTest:pilot?.44:.42,side:THREE.DoubleSide,roughness:1,emissive:pilot?'#8b9b67':'#72805a',emissiveIntensity:pilot?.055:.09});
+  if(!resources.leafMaterials.has(group))resources.leafMaterials.set(group,new THREE.MeshStandardMaterial({map:textures.get(key),color:(pilot?pilotPalettes:palettes)[col],alphaTest:pilot?.44:.42,side:THREE.DoubleSide,roughness:1,emissive:pilot?'#8b9b67':'#72805a',emissiveIntensity:pilot?.055:.09}));
+  const material=resources.leafMaterials.get(group);
   const leaves=new THREE.InstancedMesh(geometry,material,groups[group].length);leaves.name=(pilot?'Mall pilot broadleaf canopy ':'Campus broadleaf canopy ')+col;
   groups[group].forEach((leaf,i)=>{dummy.position.set(...leaf.position);dummy.rotation.set(...leaf.rotation);dummy.scale.setScalar(leaf.scale);dummy.updateMatrix();leaves.setMatrixAt(i,dummy.matrix);tint.setRGB(leaf.tint,leaf.tint,leaf.tint);leaves.setColorAt(i,tint);});
   leaves.castShadow=true;leaves.receiveShadow=true;leaves.userData.grounded=true;addSpatialInstances(scene,leaves);
  }
  if(crowns.some(c=>c.length)){
-  const core=pilotCrownGeometry();
+  const core=resources.crownGeometry??=pilotCrownGeometry();
   for(let col=0;col<4;col++){
    if(!crowns[col].length)continue;
-   const material=new THREE.MeshStandardMaterial({vertexColors:true,color:pilotPalettes[col],side:THREE.DoubleSide,roughness:1});
+   if(!resources.crownMaterials.has(col))resources.crownMaterials.set(col,new THREE.MeshStandardMaterial({vertexColors:true,color:pilotPalettes[col],side:THREE.DoubleSide,roughness:1}));
+   const material=resources.crownMaterials.get(col);
    const mesh=new THREE.InstancedMesh(core,material,crowns[col].length);mesh.name='Mall pilot sculpted crown '+col;
    crowns[col].forEach((c,i)=>{dummy.position.set(...c.center);dummy.rotation.set(...c.rotation);dummy.scale.set(c.size[0]*.94,c.size[1]*.94,c.size[2]*.94);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);tint.setRGB(c.tint,c.tint,c.tint);mesh.setColorAt(i,tint);});
    mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.grounded=true;addSpatialInstances(scene,mesh);

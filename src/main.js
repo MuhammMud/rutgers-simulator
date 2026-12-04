@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {atmosphere} from './atmosphere.js';
 import {fetchCampusWeather,FALLBACK_WEATHER,REFRESH_MS,weatherIsFresh} from './weather.js';
 import {buildWorld,PLACES} from './world.js';
+import {intersectsStartupRegion} from './startup-region.js';
 import {move,blocked,safeLanding,followGroundHeight,BOUNDS} from './physics.js';
 import {NAVIGATION_MODES,MODE_LABELS,validMode,lookInput,walkInput,WALK_KEYS,MAX_PITCH} from './navigation.js';
 import {CAMPUS_ARRIVAL,WALK_PATH,WALK_STOPS,createCampusWalk,advanceCampusWalk,campusWalkGuidance} from './campus-walk.js';
@@ -22,7 +23,7 @@ let teleportMap,playerView,preparingArrival=false,resumeAfterMap=false,travelMod
 const loadingScreen=createLoadingScreen();
 let reducedMotion=motionPreference.matches,introDisabled=true,introTime=0,arrivalSettling=0,focusTarget=null,discoveryStop=null;
 motionPreference.addEventListener('change',e=>{reducedMotion=e.matches;if(reducedMotion){arrivalSettling=0;if(focusTarget){yaw=focusTarget.yaw;pitch=focusTarget.pitch;focusTarget=null;}}});
-let renderer,world,lighting,shadowAnchor,active=false,yaw=entryPlace.yaw,pitch=entryPlace.pitch,low=false,ready=false,controlMode='mouse',collisionFrames=0,hasStarted=false;
+let renderer,world,lighting,shadowAnchor,active=false,yaw=entryPlace.yaw,pitch=entryPlace.pitch,low=false,ready=false,controlMode='keyboard',collisionFrames=0,hasStarted=false;
 let weather=FALLBACK_WEATHER,weatherBusy=false,weatherFetchedAt=0;
 const position={x:entryPlace.x,z:entryPlace.z},velocity={x:0,z:0},visited=new Set();
 const scene=new THREE.Scene();scene.background=new THREE.Color('#b9cecd');scene.fog=new THREE.Fog('#c6d2c5',115,420);
@@ -165,12 +166,13 @@ function updateWalk(){
  $('#walk-arrow').hidden=g.complete;$('#walk-arrow').style.transform=`rotate(${-g.turn*180/Math.PI||0}deg)`;$('#walk-complete').hidden=!g.complete;
 }
 function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05);last=now;if(!ready||preparingArrival||document.hidden)return;
- try{if(world.streaming?.update(position))renderer.shadowMap.needsUpdate=true;}catch(error){console.error(error);stop();ready=false;$('#error').textContent='The next part of campus could not be prepared. Reload to continue.';$('#retry').hidden=false;$('#play').disabled=true;$('#visit').disabled=true;return;}
+ try{if(active&&world.streaming?.update(position,{yaw,background:hasStarted}))renderer.shadowMap.needsUpdate=true;}catch(error){console.error(error);stop();ready=false;$('#error').textContent='The next part of campus could not be prepared. Reload to continue.';$('#retry').hidden=false;$('#play').disabled=true;$('#visit').disabled=true;return;}
  if(active){
   ({yaw,pitch}=lookInput({yaw,pitch},keys,dt,controlMode));const dir=walkInput(keys,yaw,controlMode);
   updateTravelVelocity(velocity,dir,dt,{mode:travelMode,fast:keys.has('ShiftLeft')||keys.has('ShiftRight'),brake:keys.has('Space')});
   const targetX=position.x+velocity.x*dt,targetZ=position.z+velocity.z*dt;
-  move(position,velocity.x*dt,velocity.z*dt,world.polys,world.circles,world.canTraverse);
+  if(!world.streaming.hasUnpreparedNear({x:targetX,z:targetZ},18))move(position,velocity.x*dt,velocity.z*dt,world.polys,world.circles,world.canTraverse);
+  else {velocity.x=velocity.z=0;toast('Preparing the path ahead…');}
   if(Math.hypot(position.x-targetX,position.z-targetZ)>.005){collisionFrames++;if(Math.abs(position.x-targetX)>.005)velocity.x=0;if(Math.abs(position.z-targetZ)>.005)velocity.z=0;}
  }
  const anchor=[Math.round(position.x/128)*128,Math.round(position.z/128)*128,Math.round(groundHeightAt()/2)*2];
@@ -216,7 +218,7 @@ async function init(){try{await loadingScreen.stage('Opening College Avenue…',
  lighting=atmosphere(scene,renderer);lighting.offset=lighting.sun.position.clone();
  await loadingScreen.stage('Loading the campus map…','You’ll begin at Scott Hall, free to explore.',2);
  const response=await fetch('/data/osm.json');if(!response.ok)throw new Error('Campus map could not be loaded');const data=await response.json();world=await buildWorld(scene,data,{onProgress:(stage,detail,progress)=>loadingScreen.stage(stage,detail,progress)});
- await world.streaming.prepare(position,{onProgress:f=>loadingScreen.stage('Preparing your part of campus…','Distant scenery will be prepared as you explore.',74+10*f)});
+ await world.streaming.prepare(position,{includeBounds:intersectsStartupRegion,onProgress:f=>loadingScreen.stage('Preparing your College Avenue area…','Preparing the main campus first; surrounding neighborhoods follow as you explore.',74+10*f)});
  for(const [id,p]of Object.entries(PLACES))if(blocked(p.x,p.z,world.polys,world.circles))throw new Error('Spawn obstructed: '+id);
  if(blocked(CAMPUS_ARRIVAL.x,CAMPUS_ARRIVAL.z,world.polys,world.circles))throw new Error('Campus walk arrival obstructed');
  playerView=createPlayerView(scene,{polys:world.polys,circles:world.circles,heightAt:world.heightAt});
@@ -225,9 +227,10 @@ async function init(){try{await loadingScreen.stage('Opening College Avenue…',
  renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
  await loadingScreen.stage('Warming up shaders…','Preparing lighting and materials. This stage may pause while your graphics card prepares materials.',86);
  playerView.setWarmup(true);await renderer.compileAsync(scene,camera);playerView.setWarmup(false);
- await loadingScreen.stage('Preparing reflections and shadows…','Rendering the campus before you start.',94);
- world.prepareReflections?.(renderer);renderer.shadowMap.needsUpdate=true;
- await renderer.compileAsync(scene,camera);
+ await loadingScreen.stage('Finishing Scott Hall’s first view…','Preparing nearby shadows; distant scenery waits until you explore.',94);
+ // Retain sky environment reflections; omit the expensive full-world
+ // reflection recapture before entry. Shader configuration is already final.
+ renderer.shadowMap.needsUpdate=true;
  playerView.update(0,{camera,position,groundHeight:cameraGroundHeight,yaw,pitch,velocity,travelMode,thirdPerson,shoulder,reducedMotion:true});
  renderer.render(scene,camera);await loadingScreen.stage('College Avenue is ready.','Your walk begins at Scott Hall.',100);
  ready=true;for(const id of ['play','visit','free-explore','restart-walk','view-mode'])$('#'+id).disabled=false;

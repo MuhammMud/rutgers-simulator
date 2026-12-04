@@ -51,7 +51,7 @@ export function createGrounding(heightAt){
   }
   for(const child of root.children)object(child);
  }
- return {scoped,offsetAt,geometry,object};
+ return {scoped,offsetAt,geometry,object,currentFrame:()=>frame};
 }
 
 export function createTerrainTiles(bounds,heightAt,add,{spacing=2,tileSize=128}={}){

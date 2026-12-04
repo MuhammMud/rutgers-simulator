@@ -29,7 +29,7 @@ body.review #bike-cue,body.phone #bike-cue{display:none!important}
 /* Launch loading shell is present in HTML before any campus JavaScript runs. */
 #loading-screen{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 80% 20%,#cad4b9 0,transparent 55%),linear-gradient(135deg,#f7f0df,#dce5d3);color:#293e35;display:grid;place-items:center;padding:30px}
 .loading-card{width:min(520px,100%)}.loading-mark{display:inline-grid;place-items:center;width:64px;height:70px;background:#a42b3c;color:#fff8eb;font:bold 56px Georgia;box-shadow:7px 7px 0 #a42b3c16;margin-bottom:30px}
-.loading-card>.eyebrow{margin-bottom:28px}.loading-line{height:4px;background:#bac6ac;overflow:hidden;border-radius:3px}.loading-line #loading-fill{display:block;width:0;height:100%;background:#a42b3c;transition:width .25s ease-out}#loading-progress{font-size:11px;color:#63745d;text-align:right;margin:8px 0 0}
+.loading-card>.eyebrow{margin-bottom:28px}.loading-line{height:4px;background:#bac6ac;overflow:hidden;border-radius:3px}.loading-line #loading-fill{display:block;width:0;height:100%;background:#a42b3c}#loading-progress{font-size:11px;color:#63745d;text-align:right;margin:8px 0 0}
 #loading-stage{font-size:16px;font-weight:bold;margin:20px 0 8px}#loading-detail{font-size:13px;color:#63745d;line-height:1.6;min-height:42px}.loading-fact{margin-top:28px;padding-top:22px;border-top:1px solid #afbaa4}.loading-fact>span{font-size:9px;letter-spacing:2px;color:#7e473e}.loading-fact p{font:20px/1.5 Georgia;min-height:60px;margin:12px 0}.loading-fact a{font-size:10px;color:#63745d}
 body.loading #welcome,body.loading header,body.loading footer,body.loading #weather-panel{visibility:hidden}
 body.third-person #bike-cue{display:none!important}#view-mode{white-space:nowrap}#welcome>.intro{line-height:1.6}.navigation-choice{margin-top:16px}
@@ -40,6 +40,6 @@ body.third-person #bike-cue{display:none!important}#view-mode{white-space:nowrap
 .teleport-loading .loading-card{width:min(180px,70vw);text-align:center}
 .teleport-loading .loading-mark,.teleport-loading .eyebrow,.teleport-loading .loading-fact,.teleport-loading #loading-detail,.teleport-loading #loading-progress{display:none}
 .teleport-loading .loading-line{height:3px;background:#252525}
-.teleport-loading .loading-line #loading-fill{background:#eee;transition:width .1s linear}
+.teleport-loading .loading-line #loading-fill{background:#eee}
 .teleport-loading #loading-stage{font:13px/1.5 Arial,sans-serif;letter-spacing:.04em;margin:13px 0 0;color:#ddd}
 @media(prefers-reduced-motion:reduce){.teleport-loading .loading-line #loading-fill{transition:none}}

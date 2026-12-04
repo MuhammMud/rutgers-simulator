@@ -27,6 +27,7 @@ export function findMapTarget(point,bounds,isSafe,maxDistance=12){
 }
 
 export function createTeleportMap({getWorld,getPosition,places,bounds,isSafe,onOpen=()=>{},onClose=()=>{},onTeleport}){
+ const mapPadding=8;
  let opened=false,selected=null,requested=null,previousFocus=null,busy=false;
  const dialog=document.createElement('dialog');
  dialog.className='teleport-map';
@@ -54,7 +55,7 @@ export function createTeleportMap({getWorld,getPosition,places,bounds,isSafe,onO
   const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;
   if(w<1||h<1)return;
   const ratio=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);
-  const t=mapTransform(bounds,w,h),xy=(x,z)=>[t.left+(x-bounds.minX)*t.scale,t.top+(z-bounds.minZ)*t.scale];
+  const t=mapTransform(bounds,w,h,mapPadding),xy=(x,z)=>[t.left+(x-bounds.minX)*t.scale,t.top+(z-bounds.minZ)*t.scale];
   const world=getWorld();ctx.clearRect(0,0,w,h);ctx.fillStyle='#e3e6cf';ctx.fillRect(t.left,t.top,(bounds.maxX-bounds.minX)*t.scale,(bounds.maxZ-bounds.minZ)*t.scale);
   ctx.save();ctx.beginPath();ctx.rect(t.left,t.top,(bounds.maxX-bounds.minX)*t.scale,(bounds.maxZ-bounds.minZ)*t.scale);ctx.clip();
   function path(points){ctx.beginPath();points.forEach(([x,z],i)=>i?ctx.lineTo(...xy(x,z)):ctx.moveTo(...xy(x,z)));}
@@ -92,7 +93,7 @@ export function createTeleportMap({getWorld,getPosition,places,bounds,isSafe,onO
   status.textContent=selected?(selected.adjusted?`${name}: nearby safe ground selected (${selected.distance.toFixed(1)} m from your choice).`:`${name} selected. Ready to teleport.`):'No clear, gently sloped ground within 12 m of that spot. Choose a path or another place.';
   draw();
  }
- canvas.addEventListener('click',event=>{const rect=canvas.getBoundingClientRect();select(mapToWorld(event.clientX-rect.left,event.clientY-rect.top,bounds,rect.width,rect.height));});
+ canvas.addEventListener('click',event=>{const rect=canvas.getBoundingClientRect();select(mapToWorld(event.clientX-rect.left,event.clientY-rect.top,bounds,rect.width,rect.height,mapPadding));});
  go.addEventListener('click',async()=>{
   if(!selected||busy)return;
   if(!isSafe(selected.x,selected.z)){selected=null;go.disabled=true;status.textContent='That spot is no longer clear. Please choose another spot.';draw();return;}
@@ -104,6 +105,20 @@ export function createTeleportMap({getWorld,getPosition,places,bounds,isSafe,onO
  closeButton.addEventListener('click',close);
  dialog.addEventListener('cancel',event=>{event.preventDefault();close();});
  dialog.addEventListener('close',()=>{if(opened&&!dialog.open)finishClose();});
+ // Fit the dialog to the map's geographic proportions rather than letterboxing
+ // a portrait campus inside an arbitrarily wide/tall sheet. Keep all destinations.
+ function fitMap(){
+  if(!opened)return;
+  dialog.style.width='';dialog.style.height='';
+  const sheet=canvas.getBoundingClientRect(),frame=dialog.getBoundingClientRect();
+  const spanX=bounds.maxX-bounds.minX,spanZ=bounds.maxZ-bounds.minZ;
+  const scale=Math.min((sheet.width-mapPadding*2)/spanX,(sheet.height-mapPadding*2)/spanZ);
+  if(scale<=0)return;
+  dialog.style.width=(frame.width-sheet.width+spanX*scale+mapPadding*2)+'px';
+  dialog.style.height=(frame.height-sheet.height+spanZ*scale+mapPadding*2)+'px';
+  draw();
+ }
+ window.addEventListener('resize',fitMap);
  const observer=new ResizeObserver(draw);observer.observe(canvas);
  function finishClose(){
   opened=false;selected=null;requested=null;go.disabled=true;
@@ -114,7 +129,7 @@ export function createTeleportMap({getWorld,getPosition,places,bounds,isSafe,onO
   if(opened||!getWorld())return;
   previousFocus=document.activeElement;selected=null;requested=null;go.disabled=true;status.textContent='Choose a spot to begin.';
   for(const [,button]of destinationButtons)button.setAttribute('aria-pressed','false');
-  onOpen();opened=true;dialog.showModal();closeButton.focus({preventScroll:true});draw();
+  onOpen();opened=true;dialog.showModal();closeButton.focus({preventScroll:true});fitMap();
  }
  function close(){if(!opened||busy)return;dialog.close();if(opened)finishClose();}
  return {open,close,toggle(){opened?close():open();},isOpen:()=>opened};

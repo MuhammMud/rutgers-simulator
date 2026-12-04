@@ -23,7 +23,7 @@ test('lazy scenery uses full bounds, keeps unsplit world surfaces, and leaves in
   assert.equal(farBuilt, 0);
   assert.equal(crossing.object.parent, scene);
   assert.equal(sky.parent, scene);
-  assert.deepEqual(stream.diagnostics(), {active: 3, pending: 0, total: 4});
+  assert.deepEqual(stream.diagnostics(), {active: 3, pending: 0, total: 4, created: 3});
   assert.equal(progress[0], 0);
   assert.equal(progress.at(-1), 1);
   assert.ok(progress.every((p, i) => p >= (progress[i - 1] ?? 0)));
@@ -65,7 +65,7 @@ test('prepare serializes overlapping arrivals, blocks update, and errors remain 
   release();
   await Promise.all([first, second]);
   assert.equal(count, 2);
-  assert.deepEqual(stream.diagnostics(), {active: 1, pending: 0, total: 2});
+  assert.deepEqual(stream.diagnostics(), {active: 1, pending: 0, total: 2, created: 2});
   let attempts = 0;
   stream.add({bounds: box(100), create: () => { if (++attempts === 1) throw new Error('factory failure'); return mesh(); }});
   await assert.rejects(stream.prepare(at(100)), /factory failure/);
@@ -146,4 +146,55 @@ test('unregistered visible objects protect shared geometry from retirement', asy
   stream.update(at(100));
   assert.equal(disposals, 0);
   assert.equal(initial.parent, scene);
+});
+
+
+test('directional loading defers CPU factories until viewed or approached, including stationary turns', async () => {
+  const scene = new THREE.Scene();
+  const stream = createWorldStreaming(scene, {radius: 10, forwardRadius: 40, retireRadius: 60, budgetMs: 0, coneHalfAngle: Math.PI / 4});
+  const builds = [];
+  const register = (name, x, z) => stream.add({bounds: {minX:x-1,maxX:x+1,minZ:z-1,maxZ:z+1}, create: () => { builds.push(name); return mesh(); }});
+  register('near-behind', 0, 8);
+  register('north', 0, -30);
+  register('south', 0, 30);
+  register('far-away', 100, 100);
+  assert.deepEqual(builds, []);
+  await stream.prepare(at(0)); // Initial arrival: full nearby ring, no distant cone.
+  assert.deepEqual(builds, ['near-behind']);
+  stream.update(at(0), {yaw: 0});
+  assert.deepEqual(builds, ['near-behind', 'north']);
+  stream.update(at(0), {yaw: Math.PI}); // Camera turned without position change.
+  assert.deepEqual(builds, ['near-behind', 'north', 'south']);
+  assert.equal(stream.diagnostics().created, 3);
+  assert.equal(stream.hasUnpreparedNear({x:100,z:100}), true);
+  assert.equal(stream.hasUnpreparedNear(at(0)), false);
+  await stream.prepare({x:100,z:100});
+  assert.deepEqual(builds, ['near-behind', 'north', 'south', 'far-away']);
+  assert.equal(stream.hasUnpreparedNear({x:100,z:100}), false);
+  await stream.prepare(at(0), {yaw:0});
+  assert.equal(builds.length, 4); // Cached factories never regenerate on return.
+});
+
+test('directional queue keeps the complete near ring and considers building extent beyond the cone center', async () => {
+  const scene = new THREE.Scene();
+  const stream = createWorldStreaming(scene, {radius:10,forwardRadius:50,retireRadius:80,coneHalfAngle:Math.PI/6});
+  const behind = stream.add({bounds:{minX:-2,maxX:2,minZ:4,maxZ:9}, create:mesh});
+  // Center is outside 30 degrees, but this wide building crosses the view cone.
+  const crossing = stream.add({bounds:{minX:5,maxX:35,minZ:-30,maxZ:-25},create:mesh});
+  const side = stream.add({bounds:{minX:38,maxX:40,minZ:-1,maxZ:1},create:mesh});
+  await stream.prepare(at(0), {yaw:0});
+  assert.equal(behind.active,true);
+  assert.equal(crossing.active,true);
+  assert.equal(side.object,null);
+});
+
+test('startup region prepares distant CPU scenery without drawing it; outside work waits for entry', async()=>{
+ const scene=new THREE.Scene(),stream=createWorldStreaming(scene,{radius:10,retireRadius:30,budgetMs:100});
+ const made=[];
+ for(const x of [0,100,200])stream.add({bounds:{minX:x-1,maxX:x+1,minZ:-1,maxZ:1},create:()=>{made.push(x);return new THREE.Mesh(new THREE.BoxGeometry(),new THREE.MeshBasicMaterial());}});
+ await stream.prepare({x:0,z:0},{includeBounds:b=>b.minX<150});
+ assert.deepEqual(made,[0,100]);assert.equal(stream.diagnostics().active,1);
+ stream.update({x:0,z:0});assert.deepEqual(made,[0,100]);
+ stream.update({x:0,z:0},{background:true});assert.deepEqual(made,[0,100,200]);assert.equal(stream.diagnostics().active,1);
+ await stream.prepare({x:100,z:0});assert.deepEqual(made,[0,100,200]);assert.equal(stream.diagnostics().active,1);
 });
