@@ -31,3 +31,33 @@
 .teleport-map-trigger kbd{padding:2px 4px;margin:0;color:#526247;background:#f7f2e3;border:1px solid #c2c7b0}
 @media(max-height:690px){.teleport-map{padding:17px;gap:9px!important}.teleport-map h2{font-size:28px}.teleport-map .teleport-map-place{padding:8px}.teleport-map-body{grid-template-columns:minmax(0,1fr) 210px}}
 @media(max-width:700px){.teleport-map{width:calc(100vw - 24px);height:calc(100dvh - 24px);padding:16px}.teleport-map-body{grid-template-columns:minmax(0,1fr) 155px;gap:9px}.teleport-map-places h3{font-size:16px}.teleport-map .teleport-map-place{font-size:10px;padding:8px 4px;gap:6px}.teleport-map-legend{gap:7px;font-size:8px;left:5px;bottom:5px;padding:5px}.teleport-map-footer{gap:10px}.teleport-map .teleport-map-go{padding:12px 18px}.teleport-map h2{font-size:28px}}
+
+/* The phone map keeps a large tap surface above a separately scrolling list. */
+body.touch-device .teleport-map{width:100%;height:100dvh;max-width:100%;max-height:100dvh;border:0;border-radius:0;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));gap:10px!important;overscroll-behavior:contain}
+body.touch-device .teleport-map-heading{gap:12px}
+body.touch-device .teleport-map h2{font-size:28px}
+body.touch-device .teleport-map-eyebrow{font-size:9px}
+body.touch-device .teleport-map .teleport-map-close{width:46px;height:46px}
+body.touch-device .teleport-map #teleport-map-help{font-size:14px;line-height:1.4}
+body.touch-device .teleport-map-body{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(140px,1fr) minmax(90px,.5fr);gap:10px}
+body.touch-device .teleport-map-sheet canvas{touch-action:none}
+body.touch-device .teleport-map-places h3{font-size:17px;margin:0 0 5px}
+body.touch-device .teleport-map-place-list{touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 3px 0 0}
+body.touch-device .teleport-map .teleport-map-place{min-height:46px;padding:10px 9px;font-size:14px;gap:10px}
+body.touch-device .teleport-map-place>span:first-child{width:24px;height:24px;font-size:12px}
+body.touch-device .teleport-map-footer{gap:10px;align-items:center;flex-shrink:0}
+body.touch-device .teleport-map-status{font-size:13px;line-height:1.4}
+body.touch-device .teleport-map .teleport-map-go{min-height:48px;font-size:16px;padding:12px 18px}
+body.touch-device .teleport-map-legend{font-size:10px;gap:10px;padding:6px 8px}
+body.touch-device .teleport-map-credit{font-size:10px;flex-shrink:0}
+@media(orientation:landscape) and (max-height:600px){
+ body.touch-device .teleport-map{gap:6px!important;padding:max(8px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+ body.touch-device .teleport-map-heading{min-height:44px}
+ body.touch-device .teleport-map-eyebrow{display:none}
+ body.touch-device .teleport-map h2{font-size:24px}
+ body.touch-device .teleport-map #teleport-map-help{font-size:12px}
+ body.touch-device .teleport-map-body{grid-template-columns:minmax(0,1fr) minmax(180px,32%);grid-template-rows:minmax(0,1fr);gap:12px}
+ body.touch-device .teleport-map-places h3{display:none}
+ body.touch-device .teleport-map-status{font-size:12px}
+ body.touch-device .teleport-map-credit{font-size:9px}
+}

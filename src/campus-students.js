@@ -182,7 +182,8 @@ export function createCampusStudents(scene,options={}){
  const plan=planCampusStudents(options),states=createStudentState(plan),group=new THREE.Group();group.name='Fictional campus students';scene.add(group);
  // Long, shallow-ended capsules read as trouser/sleeve fabric. The old short
  // capsules pinched to a point at every knee and elbow like a jointed doll.
- const geometries={round:new THREE.SphereGeometry(1,12,8),limb:new THREE.CapsuleGeometry(1,6,3,10),box:new RoundedBoxGeometry(1,1,1,2,.22)};
+ const compact=options.detail<1;
+ const geometries={round:new THREE.SphereGeometry(1,compact?8:12,compact?6:8),limb:new THREE.CapsuleGeometry(1,6,compact?2:3,compact?6:10),box:new RoundedBoxGeometry(1,1,1,compact?1:2,.22)};
  const descriptors=[],actorRanges=[],color=new THREE.Color();
  function part(type,id,paint){const d={type,actor:id,color:paint,index:0};descriptors.push(d);return descriptors.length-1;}
  for(const [i,s]of states.entries()){
@@ -289,7 +290,7 @@ export function createCampusStudents(scene,options={}){
    const distance=context.player?Math.hypot(s.x-context.player.x,s.z-context.player.z):0;
    // Keep all actors present. Only pose refresh frequency changes at distance;
    // route state and yielding remain continuous, without visibility popping.
-   const interval=distance<75?0:distance<160?1/20:1/10;
+   const interval=compact?(distance<75?1/20:distance<160?1/12:1/6):(distance<75?0:distance<160?1/20:1/10);
    if(!force&&poseElapsed[i]<interval&&Math.abs(lastVisibility[i]-s.visible)<.02)return;
    paintActor(s,i);poseElapsed[i]=0;lastVisibility[i]=s.visible;dirty=true;
   });

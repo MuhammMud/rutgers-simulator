@@ -1,3 +1,4 @@
+import {DESKTOP_PROFILE} from './device-profile.js';
 import {planAlexander} from './alexander-refinement.js';
 import {planSection10Approaches,addSection10Approaches} from './section10-approaches.js';
 import {buildYard} from './yard-landmark.js';
@@ -147,7 +148,7 @@ PLACES.bildner={name:'Bildner & Miller · College Avenue',x:35.61,z:164.89,yaw:1
 PLACES.winants={name:'Winants Hall · lawn entrance',x:110,z:151.3,yaw:1.982,pitch:.20,description:'Six-column porch, shallow steps and layered roofline'};
 PLACES.gate1882={name:'Class of 1882 · Somerset gate',x:76.2,z:212,yaw:-.224,pitch:.18,description:'The open gateway from Somerset into Queen’s Campus'};
 PLACES.somerset={name:'Somerset · St. Peter’s frontage',x:116.2,z:201.1,yaw:-2.827,pitch:.31,description:'Church tower, pale-columned rectory and the Catholic Center'};
-export async function buildWorld(scene,data,{onProgress=async()=>{}}={}) {
+export async function buildWorld(scene,data,{onProgress=async()=>{},profile=DESKTOP_PROFILE}={}) {
  await onProgress('Laying out College Avenue…','Preparing the map and natural ground levels.',5);
  const polys=[],circles=[],geometries=new Map();
  const initialSceneChildren=new Set(scene.children);
@@ -386,7 +387,7 @@ export async function buildWorld(scene,data,{onProgress=async()=>{}}={}) {
  for(const t of pocketPlan.trees){if(treeData.some(other=>Math.hypot(t.x-other.x,t.z-other.z)<2.8))continue;treeData.push(t);circles.push({x:t.x,z:t.z,r:.38,kind:'section6-tree'});}
  for(const tree of treeData)tree.pilot=!inScottStudy(tree.x,tree.z);
  await onProgress('Planting the campus…','Preparing the tree canopies along the avenues and lawns.',50);
- addFoliage(scene,treeData,mat,add,supportHeight);
+ addFoliage(scene,treeData,mat,add,supportHeight,{detail:profile.foliageDetail});
  const walkPlan=planMallWalk({landscape,paths,buildings,exclude:(x,z)=>yardPlan.exclude(x,z,1)||yardShelterPlan?.exclude(x,z,1)||pocketPlan.exclude(x,z)||bishopApproaches.exclude(x,z,1)||hamiltonApproaches.exclude(x,z,1)||johnstonApproach.exclude(x,z,1)||westFrontage.exclude(x,z,1)||winantsApproach.exclude(x,z,1)||somersetPlan.exclude(x,z,1)||gatewayApproach.exclude(x,z,1)||stationPlan.exclude(x,z,2)||queensApproaches.exclude(x,z,1)||inScottStudy(x,z)||academicTerraces.exclude(x,z,1)||zimmerliTerrace.exclude(x,z,1.5)||scottApproaches.exclude(x,z,1)||mallApproaches.exclude(x,z,1),include:(x,z)=>x>BOUNDS.minX&&x<BOUNDS.maxX&&z>BOUNDS.minZ&&z<BOUNDS.maxZ});
  addCollegeFurniture({...landscape,benches:landscape.benches.filter(b=>!walkPlan.benches.includes(b))},{box,circles,banner:banners.banner,lampModel:p=>addCampusLamp({box,add},p)});
  // Paving skins drape; each rigid furniture assembly shares one local datum.
@@ -404,7 +405,7 @@ export async function buildWorld(scene,data,{onProgress=async()=>{}}={}) {
  const tuftGeometry=new THREE.BufferGeometry(),bladeVertices=[];
  for(let j=0;j<7;j++){const a=j*2.4,w=.025,h=.13+(j%3)*.035,x=Math.cos(a)*.12,z=Math.sin(a)*.12;bladeVertices.push(x-w,0,z,x+w,0,z,x+.06,h,z+.025);}
  tuftGeometry.setAttribute('position',new THREE.Float32BufferAttribute(bladeVertices,3));tuftGeometry.computeVertexNormals();
- const tufts=landscape.groundcover.filter(([x,z])=>!inMallPilot(x,z)||inScottStudy(x,z));
+ const tufts=landscape.groundcover.filter(([x,z],i)=>(!inMallPilot(x,z)||inScottStudy(x,z))&&i%profile.groundcoverStride===0);
  const grassTufts=new THREE.InstancedMesh(tuftGeometry,new THREE.MeshStandardMaterial({color:'#879254',side:THREE.DoubleSide,roughness:1}),tufts.length),tuftDummy=new THREE.Object3D();
  tufts.forEach(([x,z,scale=1],i)=>{tuftDummy.position.set(x,.025,z);tuftDummy.scale.setScalar(scale);tuftDummy.rotation.y=i*1.7;tuftDummy.updateMatrix();grassTufts.setMatrixAt(i,tuftDummy.matrix);});grassTufts.receiveShadow=true;addSpatialInstances(scene,grassTufts);
  function bench(x,z,rot=0){for(let i=0;i<5;i++)box(x,.55,z-.25+i*.12,2,.06,.09,'#87644a',rot);for(let i=0;i<4;i++)box(x,.8+i*.14,z+.28,2,.1,.06,'#87644a',rot);box(x-.65,.25,z,.13,.5,.55,'#40524a',rot);box(x+.65,.25,z,.13,.5,.55,'#40524a',rot);circles.push({x,z,r:1.1});}
@@ -438,7 +439,7 @@ export async function buildWorld(scene,data,{onProgress=async()=>{}}={}) {
  for(const child of scene.children)if(!initialSceneChildren.has(child))grounding.object(child);
  // Keep the lightweight world/navigation model global. Detailed scenery is
  // attached only around the player; distant material batches merge on demand.
- const streaming=createWorldStreaming(scene,{radius:480,retireRadius:600,budgetMs:4});
+ const streaming=createWorldStreaming(scene,profile.streaming);
  for(const child of [...scene.children])if(!initialSceneChildren.has(child))streaming.addObject(child);
  for(const {color,items:gs} of geometries.values()){
   const bounds={minX:Infinity,maxX:-Infinity,minZ:Infinity,maxZ:-Infinity};
@@ -454,6 +455,6 @@ export async function buildWorld(scene,data,{onProgress=async()=>{}}={}) {
   }});
  }
  await onProgress('Bringing College Avenue to life…','Preparing the students and nearby scenery.',74);
- const students=createCampusStudents(scene,{ways,roads,canTraverse:walkSurfaces.canTraverse,heightAt:walkSurfaces.heightAt,polys,circles:[...circles,...gardenPlan.plants.map(p=>({x:p.x,z:p.z,r:p.radius}))],paths,studentCenter:{ways,roads,circles:[...circles,...plantedObstacles,...legacyPlantObstacles,...studentCenterPlan.plants.map(p=>({x:p.x,z:p.z,r:p.radius}))]},libraryWalk:{ways,roads,gatheringAnchors:libraryPlan.gatheringAnchors,circles:[...circles,...plantedObstacles,...legacyPlantObstacles,...studentCenterPlan.plants.map(p=>({x:p.x,z:p.z,r:p.radius})),...libraryPlan.plants.map(p=>({x:p.x,z:p.z,r:p.radius}))]}});
+ const students=createCampusStudents(scene,{detail:profile.studentDetail,ways,roads,canTraverse:walkSurfaces.canTraverse,heightAt:walkSurfaces.heightAt,polys,circles:[...circles,...gardenPlan.plants.map(p=>({x:p.x,z:p.z,r:p.radius}))],paths,studentCenter:{ways,roads,circles:[...circles,...plantedObstacles,...legacyPlantObstacles,...studentCenterPlan.plants.map(p=>({x:p.x,z:p.z,r:p.radius}))]},libraryWalk:{ways,roads,gatheringAnchors:libraryPlan.gatheringAnchors,circles:[...circles,...plantedObstacles,...legacyPlantObstacles,...studentCenterPlan.plants.map(p=>({x:p.x,z:p.z,r:p.radius})),...libraryPlan.plants.map(p=>({x:p.x,z:p.z,r:p.radius}))]}});
  return {streaming,residentialApproachStats,hillelApproachStats,yardStats,pocketStats:{...pocketStats,trees:pocketPlan.trees.length,furniture:pocketPlan.furniture.length,attribution:pocketPlan.attribution},terrainStats:{...terrain.stats,terrainTiles,sourceSteps:sourceStepStats,academicTerraces:academicTerraceStats},heightAt:walkSurfaces.heightAt,canTraverse:walkSurfaces.canTraverse,isSafeGround:(x,z)=>walkSurfaces.isSafeGround(x,z)&&(!stationPlan.exclude(x,z)||stationPlan.nearRoad(x,z)),gymApproachStats,section10ApproachStats,browerApproachStats,forecourtStats,coveredStats,lot30Stats,lot35Stats,streetStats,districtStats,studentCenterStats,libraryWalkStats,backdropStats,polys,waterPolys,circles,buildings,roads,paths,treeData,ways,students,prepareReflections,bannerRecords,lifeStats,pilotStats:{...gardenStats,...walkStats,trees:treeData.filter(t=>t.pilot).length},landscapeStats:landscape.attribution,landscapeCounts:{trees:treeData.length,beds:renderedLandscape.beds.length,shrubs:renderedLandscape.shrubs.length,perennials:renderedLandscape.perennials.length}};
 }

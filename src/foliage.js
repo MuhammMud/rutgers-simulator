@@ -145,16 +145,16 @@ function leafSprayTexture(kind,pilot=false){
 // Original open leaf-cluster geometry. Overlapping bowed leaves carry the
 // crown silhouette itself, rather than painting leaves onto an opaque balloon.
 // One shared mesh serves all terminal volumes, keeping draw calls bounded.
-function pilotCrownGeometry(){
+function pilotCrownGeometry(detail=1){
  const vertices=[],colors=[],indices=[],rand=random(51087),color=new THREE.Color();
- const leafCount=176;
+ const leafCount=Math.round(176*detail),coverage=Math.sqrt(176/leafCount);
  for(let i=0;i<leafCount;i++){
   const y=1-2*(i+.5)/leafCount,a=i*2.399963+(rand()-.5)*.35,ring=Math.sqrt(1-y*y),radius=.52+Math.cbrt(rand())*.56;
   const radial=new THREE.Vector3(Math.cos(a)*ring,y,Math.sin(a)*ring),center=radial.clone().multiplyScalar(radius);
   center.x*=1+.15*Math.sin(a*3+y*2);center.z*=1+.14*Math.cos(a*4-y*3);
   const normal=radial.clone().add(new THREE.Vector3((rand()-.5)*.9,.22+(rand()-.5)*.8,(rand()-.5)*.9)).normalize();
   const side=new THREE.Vector3().crossVectors(normal,new THREE.Vector3(.15,1,.08)).normalize(),up=new THREE.Vector3().crossVectors(normal,side).normalize();
-  const width=.115+rand()*.055,length=width*(1.03+rand()*.37),base=vertices.length/3;
+  const width=(.115+rand()*.055)*coverage,length=width*(1.03+rand()*.37),base=vertices.length/3;
   const shade=.76+rand()*.35+Math.max(0,y)*.045;
   color.setRGB(shade*.98,shade,shade*.94);
   vertices.push(...center.clone().addScaledVector(normal,.036).toArray());colors.push(color.r,color.g,color.b);
@@ -167,7 +167,8 @@ function pilotCrownGeometry(){
  const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geometry.setIndex(indices);geometry.computeVertexNormals();return geometry;
 }
 
-export function addFoliage(scene,trees,mat,add,heightAt=()=>0){
+export function addFoliage(scene,trees,mat,add,heightAt=()=>0,{detail=1}={}){
+ detail=Math.max(.5,Math.min(1,Number(detail)||1));
  const palettes=['#a1b17c','#b9b580','#bca06d','#99ae7d'],pilotPalettes=['#a7bd85','#b8c388','#c4ac77','#9ebd8c'],dummy=new THREE.Object3D(),tint=new THREE.Color();
  const groups=Array.from({length:8},()=>[]),crowns=Array.from({length:4},()=>[]);
  for(const t of trees){
@@ -176,7 +177,7 @@ export function addFoliage(scene,trees,mat,add,heightAt=()=>0){
   // The whole tree rests at its trunk elevation. Sampling each crown/leaf on
   // a slope would distort its silhouette or detach foliage from the branches.
   for(const branch of plan.branches){const g=limbGeometry(branch);g.translate(0,groundHeight,0);g.userData.grounded=true;add(g,'@bark');}
-  groups[col+(plan.pilot?4:0)].push(...plan.leaves.map(leaf=>({...leaf,position:[leaf.position[0],leaf.position[1]+groundHeight,leaf.position[2]]})));
+  groups[col+(plan.pilot?4:0)].push(...plan.leaves.filter((_,i)=>detail===1||i%2===0).map(leaf=>({...leaf,scale:leaf.scale*(detail===1?1:1.15),position:[leaf.position[0],leaf.position[1]+groundHeight,leaf.position[2]]})));
   if(plan.pilot)crowns[col].push(...plan.crowns.map(c=>({...c,center:[c.center[0],c.center[1]+groundHeight,c.center[2]]})));
  }
  const geometry=new THREE.PlaneGeometry(1,1),textures=new Map();
@@ -190,7 +191,7 @@ export function addFoliage(scene,trees,mat,add,heightAt=()=>0){
   leaves.castShadow=true;leaves.receiveShadow=true;leaves.userData.grounded=true;addSpatialInstances(scene,leaves);
  }
  if(crowns.some(c=>c.length)){
-  const core=pilotCrownGeometry();
+  const core=pilotCrownGeometry(detail);
   for(let col=0;col<4;col++){
    if(!crowns[col].length)continue;
    const material=new THREE.MeshStandardMaterial({vertexColors:true,color:pilotPalettes[col],side:THREE.DoubleSide,roughness:1});
